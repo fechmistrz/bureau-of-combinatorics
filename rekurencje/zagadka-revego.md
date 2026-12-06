@@ -8,7 +8,7 @@ Zadanie pojawiło się jeszcze raz w lekko zmienionej formie jako zagadka Revego
 
 ## Algorytm Stewarta–Frame'a
 
-Dalszy opis opiera się głównie na artykule [[andreas-hinz|Andreasa Hinza]] i [[ciril-petr|Cirila Petra]]^[ [[hinzpetr2016|Hinz, Petr, Computational solution of an old Tower of Hanoi problem]] ].
+Dalszy opis opiera się głównie na artykule [[andreas-hinz|Andreasa Hinza]] i [[ciril-petr|Cirila Petra]][^hinzpetr2016].
 
 Punktem wyjścia jest algorytm podany niezależnie w 1941 roku przez [[bonnie-stewart|Bonniego Stewarta]] oraz [[james-frame|Jamesa Frame'a]]^[ [[stewartframe1941|Stewart, Frame, Problems and Solutions: Advanced Problems: Solutions: 3918]] ].
 Aby przenieść $n$ krążków, należy najpierw przełożyć $k$ najmniejszych na drugi palik, przełożyć pozostałe $n-k$ krążków na końcowy palik, nie korzystając z drugiego, wreszcie przełożyć najmniejsze krążki na końcowy palik (dla dobrze wybranego $1 \le k < n$).
@@ -26,4 +26,6 @@ Wyniki rozszerzył [[richard-korf|Richard Korf]]^[ [[korf2004|Korf, Best-First F
 ## Pięć palików
 
 Dudeney zapytał też, ile ruchów potrzeba do przeniesienia 20 (lub w ambitnej wersji, 35) krążków na 5 palikach.
-Odpowiedzi udzielili Hinz i Petr^[ [[hinzpetr2016|Hinz, Petr, Computational solution of an old Tower of Hanoi problem]] ]: 20 krążków wymaga 111 ruchów, natomiast 35 krążków to za dużo dla superkomputera, jakim dysponowali.
+Odpowiedzi udzielili Hinz i Petr[^hinzpetr2016]: 20 krążków wymaga 111 ruchów, natomiast 35 krążków to za dużo dla superkomputera, jakim dysponowali.
+
+[^hinzpetr2016]: [[hinzpetr2016|Hinz, Petr, Computational solution of an old Tower of Hanoi problem]]
