@@ -35,5 +35,4 @@ A(z) = \frac{1 + \sin z}{\cos z} = \tan z + \sec z.
 $$
 
 %% Etykieta w LaTeXu: increasing_dekresing. Zamiast oznaczenia a_n w LaTeXu w jednym wzorze stało A_n (2A_n = …), a obok A(z) dla funkcji tworzącej; ujednolicone do a_n. Uzasadnienie dwóch składników sumy i podziału na przypadki dopisane. Sprawdzone: wartości (zliczaniem permutacji dla n ≤ 9), rekurencja 2a_n = … (n ≤ 9), kolejne wyrazy 50521 i 353792 (z tej rekurencji), a także że (1 + sin z) - cos z · A(z) = 0 do z^11. Ciąg A000111 to liczby zygzakowe (Eulera), nie liczby Eulera z notatki liczby-eulera.md (liczby wzniesień permutacji). %%
-%% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza desire1881 (opis w przypisie ma na razie postać „André (1881)”). %%
 %% TODO (osoby): brakuje notatki w osoby/ dla desire-andre (link jest na razie czerwony). %%

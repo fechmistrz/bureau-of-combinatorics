@@ -37,4 +37,3 @@ Poniższe sumy czekają na opisanie; wszystkie mają przykłady u Charalambidesa
 - suma ciągu geometrycznego: [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 1.13 (patrz też [[metoda-zaburzania|metoda zaburzania]]).
 
 %% Z pliku „Różne drobiazgi” w LaTeXu: te trzy odwołania stały bez treści, razem z algorytmem Gospera i Gospera–Zeilbergera (osobna notatka sumowanie-hipergeometryczne.md). %%
-%% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza euler1737. %%

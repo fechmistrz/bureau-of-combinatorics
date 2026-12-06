@@ -86,5 +86,4 @@ Odpowiedź brzmi: na pozycji $1$ ($n = 3$), $3$, $5$, $1$ ($n = 6$), $3, 5, 7, 9
 - Dokładny wzór rekurencyjny dla strategii równoczesnego usuwania $k$-tej, $2k$-tej, …, $\lfloor n/k \rfloor k$-tej osoby.
 - Matematyka konkretna, zadanie 1.21 (dobrzy i źli).
 
-%% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza halbeisen1997. %%
 %% TODO (osoby): brakuje notatek w osoby/ dla claude-de-meziriac, lorenz-halbeisen, norbert-hungerbuhler. %%

@@ -98,7 +98,6 @@ R(x) &= \sum_{n=0}^\infty \frac{r_n}{n!}x^n = \cosh(\exp x - 1).
 $$
 
 %% TODO: Charalambides, strona 198. %%
-%% TODO (źródła): brakuje notatek w zrodla/ i wpisów w bibliografia.bib dla kluczy bell1938, dobinski1877, gardner1978. %%
 %% TODO (osoby): brakuje notatek w osoby/ dla eric-bell i gabriel-dobinski. %%
 
 [^aigner23]: [[aigner2007|Aigner, A course in enumeration]], s. 23

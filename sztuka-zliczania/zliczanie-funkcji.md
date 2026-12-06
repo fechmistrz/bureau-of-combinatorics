@@ -38,6 +38,5 @@ Dla nierozróżnialnych kul trzeba policzyć dodatnie rozwiązania równania $x_
 - Problem kolekcjonera kuponów (ang. *coupon collector's problem*): Charalambides^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 313 (numer strony papierowej) ].
 
 %% Luźne notatki z LaTeXu (sekcja „Zliczanie funkcji”), przeniesione do punktów wyżej: „Model urnowy został zaproponowany przez P. MacMahona (balls into boxes) …”, „Zliczanie funkcji (dowolnych, injekcji, surjekcji, bijekcji). Chen, Koh s. 89. Aigner ps. 20.”, „Zliczanie pudełek: …”. Zadanie z Chena i Koha ze s. 56 (rycerze króla Artura, AIME 1983/7) stało w tych notatkach po angielsku; przeniesione i przetłumaczone w kombinacje.md. Notatki o ścieżkach kratowych, wzorze Wallisa, nierównościach Bonferroniego i permutacjach bez punktów stałych przeniesione do sztuka-zliczania.md i nieporzadki.md. %%
-%% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza riordan1978. %%
 
 [^riordan9092]: [[riordan1978|Riordan (1978)]], s. 90–92

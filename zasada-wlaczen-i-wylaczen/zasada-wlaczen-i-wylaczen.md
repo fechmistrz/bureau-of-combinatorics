@@ -21,4 +21,3 @@ Zob. też Charalambides^[ [[charalambides2002|Charalambides, Enumerative combina
 Zastosowanie zasady do permutacji bez punktów stałych opisuje notatka o [[nieporzadki|nieporządkach]].
 
 %% W LaTeXu w tej sekcji był dołączony plik \input{problems/permutations-derangement} (zadania o nieporządkach); jego treść jest teraz w sztuka-zliczania/nieporzadki.md. Nierówności Bonferroniego (Charalambides, s. 152) stały w LaTeXu jako \paragraph w rozdziale o sztuce zliczania. Pierwszy akapit jest polskim sformułowaniem definicji z angielskiej Wikipedii (Inclusion–exclusion principle), która stała w komentarzu LaTeXa. W LaTeXu było „le probleme des rencontres” (bez akcentu) i „s. 131-...” (otwarty zakres stron). %%
-%% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza riordan1978 (ten sam klucz jest użyty w notatce o partycjach). %%

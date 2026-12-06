@@ -130,5 +130,3 @@ $$
 $$
 
 %% W LaTeXu było 1/k zamiast 1/k! oraz [log(1+z)]^k przy liczbach bez znaku (TODO „sprawdzić czy konwencja znaków się zgadza”). Dla liczb ze znakiem (-1)^{n-k}[n k] funkcją tworzącą jest [log(1+z)]^k / k!. Obie wersje sprawdzone numerycznie. %%
-
-%% TODO (źródła): brakuje notatek w zrodla/ i wpisów w bibliografia.bib dla kluczy stirling1753, saka1782, karamata1935. %%

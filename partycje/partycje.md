@@ -65,7 +65,6 @@ W przygotowaniu.
 
 - [[wilf1994|Wilf (1994)]], s. 100–102
 
-%% TODO (źródła): brakuje notatek w zrodla/ i wpisów w bibliografia.bib dla kluczy riordan1978, glaisher1883, alder1979, wilf1994 (opisy w przypisach mają na razie postać „Autor (rok)”). %%
 %% TODO (osoby): brakuje notatek w osoby/ dla leonhard-euler, james-glaisher, henry-alder (linki są na razie czerwone). %%
 
 [^lovasz18]: [[lovasz1993|Lovász, Combinatorial Problems and Exercises]], s. 18

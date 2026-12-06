@@ -109,4 +109,3 @@ $$
 Dla $w = 1$ drugi z nich daje wykładniczą funkcję tworzącą [[liczby-bella|liczb Bella]], $\exp(e^z - 1)$.
 
 %% Poprawki względem LaTeXu: w (7.45) mianownik miał nadmiarowy nawias zamykający („(-1)^m z^2)”) – usunięto. Dopisano zdanie o rozumieniu ilorazu w (7.51) i (7.52) jako wielomianu w m (dla m = n+1, …, 2n+1 wzory sprawdzone wprost, a ich zgodność jako wielomianów dla n ≤ 5 przez interpolację). W LaTeXu liczby Stirlinga I rodzaju były zapisane makrem \stirlingone, a Eulera \eulerone; tu odpowiednio {n \brack k} i ⟨n k⟩. Wszystkie wzory (7.43)–(7.56) sprawdzone numerycznie: szeregi do z^11, m do 6, w = 3; liczby Eulera także zliczaniem permutacji z k wzniesieniami (n ≤ 6). Zdanie o liczbach Bella dla w = 1 dopisane. %%
-%% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza wilf1994. %%

@@ -37,4 +37,3 @@ $$
 gdzie sumuje się po $k \ge 0$, a $n^{\underline{m}}$ oznacza [[potegi-kroczace|potęgę ubywającą]].
 
 %% Etykieta w LaTeXu: aigner_1_39_b. W LaTeXu drugie pytanie brzmiało „ile jest inwolucji tego zbioru bez cykli dłuższych niż r”, ale inwolucje mają tylko cykle długości 1 i 2, więc pytanie jest dla r ≥ 2 bezprzedmiotowe; podany wzór liczy permutacje bez cykli dłuższych niż r (sprawdzone zliczaniem dla r = 1, …, 4 i n ≤ 7, dla r = 2 daje rekurencję na inwolucje), dlatego treść zadania poprawiona na „permutacji” (zachowano oznaczenie i_n^{(r)}). Zakres sumowania k ≥ 0 dopisany (dla n < r - 1 dolna granica n-r+1 jest ujemna). Inwolucje bez punktów stałych sprawdzone zliczaniem (n ≤ 8); uzasadnienie wzoru dopisane. %%
-%% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza riordan1978. %%

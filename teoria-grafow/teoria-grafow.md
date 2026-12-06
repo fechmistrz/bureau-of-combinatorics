@@ -27,5 +27,3 @@ BEST theorem: The following wonderful result generalizes this to arbitrary direc
 Graf K3,3 nie jest planarny: Aigner, ćwiczenie na s. 465.
 Ising problem, Onsager.
 Aigner, s. 491 => https://oeis.org/A005130 => atomy tlenu i wodoru. %%
-
-%% TODO (źródła): brakuje notatek w zrodla/ i wpisów w bibliografia.bib dla kluczy wilf1994 i riordan1978 (te same klucze są użyte w notatce o partycjach). %%

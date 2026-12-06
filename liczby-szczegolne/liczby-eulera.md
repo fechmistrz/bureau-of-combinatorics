@@ -23,4 +23,3 @@ $$
 Rozwiązanie. Patrz praca Juliusa Worpitzky'ego^[ [[worpitzky1883|Worpitzky (1883)]] ].
 
 %% Etykieta w LaTeXu: worpitzky_identity. Rekurencja i tożsamość Worpitzky'ego sprawdzone numerycznie (liczby Eulera policzone zliczaniem permutacji dla n ≤ 7). Wzór Schlömilcha – TODO w LaTeXu: Charalambides, strona 277 (patrz też notatka o liczbach Stirlinga). %%
-%% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza worpitzky1883. %%
