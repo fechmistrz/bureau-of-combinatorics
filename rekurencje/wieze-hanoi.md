@@ -48,6 +48,10 @@ $$
 ruchów.
 Wzór znaleźli niezależnie [[tat-hung-chan|Tat-Hung Chan]]^[ [[chan1988|Chan, A statistical analysis of the towers of Hanoi problem]] ] oraz [[andreas-hinz|Andreas Hinz]]^[ [[hinz1989|Hinz, The Tower of Hanoi]] ].
 
+### Więcej palików
+
+Wariant z czterema i więcej palikami omawia osobne hasło: [[zagadka-revego|zagadka Revego]].
+
 ## W przygotowaniu
 
 - **Zabronione ruchy, paliki w jednym rzędzie:** Amir Sapir, *The Tower of Hanoi with Forbidden Moves*, „The Computer Journal” 47 (1), 2004, s. 20; zob. też [A024023](https://oeis.org/A024023) w OEIS.

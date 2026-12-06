@@ -118,6 +118,7 @@ def plural(n: int, one: str, few: str, many: str) -> str:
 def slugify(text: str) -> str:
     """Slug nagłówka (z polskimi literami); używany i dla id, i dla linków #nagłówek."""
     text = unicodedata.normalize("NFC", text).strip().lower()
+    text = re.sub(r"[–—]", "-", text)  # „Stewarta–Frame'a” → stewarta-framea, a nie stewartaframea
     text = re.sub(r"[^\w\s-]", "", text)
     return re.sub(r"[\s_]+", "-", text).strip("-") or "sekcja"
 
