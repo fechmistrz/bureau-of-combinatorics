@@ -52,12 +52,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import quote
 
-import yaml
-from markdown_it import MarkdownIt
-from markdown_it.token import Token
-from mdit_py_plugins.anchors import anchors_plugin
-from mdit_py_plugins.dollarmath import dollarmath_plugin
-from mdit_py_plugins.footnote import footnote_plugin
+try:
+    import yaml
+    from markdown_it import MarkdownIt
+    from markdown_it.token import Token
+    from mdit_py_plugins.anchors import anchors_plugin
+    from mdit_py_plugins.dollarmath import dollarmath_plugin
+    from mdit_py_plugins.footnote import footnote_plugin
+except ImportError as error:
+    sys.exit(
+        f"BŁĄD: brak wymaganego pakietu Pythona ({error.name}). "
+        "Zainstaluj zależności: pip install -r scripts/requirements.txt"
+    )
 
 SITE_TITLE = "Notatki z kombinatoryki"
 KATEX_VERSION = "0.16.11"
@@ -449,10 +455,18 @@ def math_block_interrupting(rule):
 
 
 def make_markdown() -> MarkdownIt:
-    md = MarkdownIt("commonmark", {"html": False, "linkify": True})
-    md.enable(["table", "strikethrough", "linkify"])
-    # Tylko pełne adresy (http://, https://): bez tego „math.CO” stawałoby się linkiem.
-    md.linkify.set({"fuzzy_link": False, "fuzzy_email": False, "fuzzy_ip": False})
+    md = MarkdownIt("commonmark", {"html": False})
+    md.enable(["table", "strikethrough"])
+    if md.linkify is not None:
+        md.options["linkify"] = True
+        md.enable("linkify")
+        # Tylko pełne adresy (http://, https://): bez tego „math.CO” stawałoby się linkiem.
+        md.linkify.set({"fuzzy_link": False, "fuzzy_email": False, "fuzzy_ip": False})
+    else:  # markdown-it-py bez dodatku linkify: strony się zbudują, tylko gołe adresy URL nie staną się linkami
+        warn(
+            "brak pakietu linkify-it-py: gołe adresy URL w tekście nie będą zamieniane na linki "
+            "(zainstaluj: pip install linkify-it-py albo pip install -r scripts/requirements.txt)"
+        )
     md.use(footnote_plugin)
     # Treść matematyki zostaje surowym TeX-em (w <span/div class="math inline|block">);
     # w przeglądarce zamienia ją KaTeX, patrz site.js.
