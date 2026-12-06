@@ -33,7 +33,7 @@ W przygotowaniu.
 Poniższe sumy czekają na opisanie; wszystkie mają przykłady u Charalambidesa:
 
 - suma ciągu arytmetycznego: [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 1.10;
-- suma kwadratów: [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 1.11;
+- suma kwadratów: [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 1.11 (funkcjami tworzącymi: [[proste-ciagi-i-ich-funkcje-tworzace|Proste ciągi i ich funkcje tworzące]]);
 - suma ciągu geometrycznego: [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 1.13 (patrz też [[metoda-zaburzania|metoda zaburzania]]).
 
 %% Z pliku „Różne drobiazgi” w LaTeXu: te trzy odwołania stały bez treści, razem z algorytmem Gospera i Gospera–Zeilbergera (osobna notatka sumowanie-hipergeometryczne.md). %%
