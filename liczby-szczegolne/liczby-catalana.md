@@ -91,9 +91,11 @@ Dokładnie to samo robi Aigner^[ [[aigner2007|Aigner, A course in enumeration]],
 - Całkowa reprezentacja (Aigner, s. 289): $c_n = \dfrac{2^{2n+1}}{\pi} \displaystyle\int_{-1}^1 x^{2n} \sqrt{1 - x^2} \,\mathrm{d}x = \dfrac{1}{n+1}{2n \choose n}$.
 - Ułamek łańcuchowy $C(z) = \cfrac{1}{1 - \cfrac{z}{1-\ldots}}$, z którego można wywnioskować, że $C(z) = [1-z C(z)]^{-1}$, oraz uogólnienie do macierzy Catalana (Aigner, s. 290–297).
 - Diagramy cięciw (Aigner, od s. 337): $T_n(q) (1-q)^n = \sum_{i=0}^n (-1)^i \left[{2n \choose n-i} - {2n \choose n-i-1}\right] q^{{i+1 \choose 2}}$.
-- Liczby Schrödera, Schrödera–Hipparchusa (por. liczby Delannoya), Motzkina, Wedderburna–Etheringtona.
+- Liczby Schrödera, Schrödera–Hipparchusa (por. liczby Delannoya), Motzkina, Narayany, Wedderburna–Etheringtona.
+- Historia liczb Schrödera–Hipparchusa: Plutarch opisuje spór Chryzypa z Hipparchem o liczbę zdań złożonych, które można zbudować z dziesięciu zdań prostych; Chryzyp twierdził, że jest ich ponad milion, a Hipparch podał liczby $103\,049$ i $310\,952$. Pierwsza z nich jest dziesiątą małą liczbą Schrödera, stąd nazwa tych liczb.
 - Macierz Hankela $n \times n$ o wyrazach $c_{i+j-2}$ ma wyznacznik 1.
 
 %% Linki z LaTeXa: https://en.wikipedia.org/wiki/Schröder_number, https://en.wikipedia.org/wiki/Catalan_number, https://en.wikipedia.org/wiki/Schröder–Hipparchus_number, https://en.wikipedia.org/wiki/Delannoy_number, https://en.wikipedia.org/wiki/Motzkin_number, https://en.wikipedia.org/wiki/Wedderburn–Etherington_number. W LaTeXu przy diagramach cięciw było jeszcze niedokończone „t_{n,k} = strona 343 Aigner”. Wzór Touchard–Riordana sprawdzony dla n ≤ 4, wyznacznik Hankela jest znanym faktem z Wikipedii. %%
 %% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza stanley1999. %%
 %% TODO (osoby): brakuje notatki w osoby/ dla eugene-catalan. %%
+%% Z notatek autora (strony w stanie z 2025-02-16): https://en.wikipedia.org/wiki/History_of_combinatorics (część o najwcześniejszych zapisach: kłótnia Chryzypa z Hipparchem) oraz https://en.wikipedia.org/wiki/Schröder–Hipparchus_number; do zrobienia: liczby Motzkina i Narayany. Szczegóły sporu (Plutarch, liczby 103 049 i 310 952, identyfikacja z dziesiątą małą liczbą Schrödera dopiero w 1994 roku) sprawdzone w Wikipedii i w literaturze, ale wartości zależą od odczytu rękopisu (niektóre wydania mają 101 049 zamiast 103 049); do uzupełnienia o źródło. %%

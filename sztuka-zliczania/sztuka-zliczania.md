@@ -33,6 +33,7 @@ Szczególne rodziny permutacji opisują osobne notatki:
 
 - Ścieżki kratowe: Charalambides^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 75–82 ]. Problem głosowania (ang. *ballot problem*): na ile sposobów można liczyć głosy tak, by w każdym kroku kandydat N miał więcej głosów niż kandydat K (Bertrand 1887, rozwiązanie André). Zob. też [[liczby-catalana|liczby Catalana]].
 - Wzór Wallisa i silnia: Charalambides^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 107 ].
+- Przybliżenie Stirlinga: $n! \sim \sqrt{2\pi n} \, (n/e)^n$.
 - Nierówności Bonferroniego: Charalambides^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 152 ] (patrz [[zasada-wlaczen-i-wylaczen|zasada włączeń i wyłączeń]]).
 - Problem uczennic Kirkmana (ang. *Kirkman's schoolgirl problem*).
 

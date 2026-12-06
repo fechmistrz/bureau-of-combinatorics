@@ -12,4 +12,4 @@ Ta strona zbiera poświęcone im hasła:
 - [[liczby-laha|Liczby Laha]];
 - [[liczby-lucasa|Liczby Lucasa]].
 
-%% Z LaTeXa: rozdział odpowiadał rozdziałom 5 (Współczynniki dwumianowe) i 6 (Liczby szczególne) Grahama, Knutha i Patashnika. Do zrobienia: liczby Motzkina, Narayany; https://en.wikipedia.org/wiki/Schröder–Hipparchus_number. Plik fibonacci.tex nie był w LaTeXu dołączony przez \input w tym rozdziale, tu jest dodany do listy. %%
+%% Z LaTeXa: rozdział odpowiadał rozdziałom 5 (Współczynniki dwumianowe) i 6 (Liczby szczególne) Grahama, Knutha i Patashnika. Do zrobienia: liczby Motzkina, Narayany (patrz punkty „W przygotowaniu” w liczby-catalana.md); https://en.wikipedia.org/wiki/Schröder–Hipparchus_number (stan z 2025-02-16). Plik fibonacci.tex nie był w LaTeXu dołączony przez \input w tym rozdziale, tu jest dodany do listy. %%
