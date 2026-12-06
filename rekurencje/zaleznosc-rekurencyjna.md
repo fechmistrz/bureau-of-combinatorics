@@ -5,7 +5,7 @@
 W przygotowaniu.
 
 - Chen i Koh, od s. 234: [[chenkoh1992|Chen, Koh, Principles and techniques in combinatorics]].
-- Rozwiązywanie rekurencji za pomocą funkcji tworzących: Chen i Koh, s. 255–258.
+- Rozwiązywanie rekurencji za pomocą funkcji tworzących: [[rozwiazywanie-rekurencji-funkcjami-tworzacymi|osobna notatka]]; Chen i Koh, s. 255–258.
 
 ## Zobacz też
 
