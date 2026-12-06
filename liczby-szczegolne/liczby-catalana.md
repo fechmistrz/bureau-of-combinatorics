@@ -44,7 +44,7 @@ czyli $c_n = \frac{1}{n+1}{2n \choose n}$.
 Poniższe zadania polegają na zinterpretowaniu liczb Catalana bez słów Dycka.
 
 - Pokazać, że pełnych drzew binarnych z $n + 1$ liśćmi jest $c_n$.
-- Pokazać, że monotonicznych (biegnących w prawo lub do góry) ścieżek z dolnego lewego wierzchołka do górnego prawego w kwadracie $n \times n$ tak, by nie przekroczyć przekątnej, jest $c_n$.
+- Pokazać, że monotonicznych (biegnących w prawo lub do góry) ścieżek z dolnego lewego wierzchołka do górnego prawego w kwadracie $n \times n$ tak, by nie przekroczyć przekątnej, jest $c_n$. Takie ścieżki bez ograniczenia przekątnej zlicza zadanie w notatce o [[regula-bijekcji|regule bijekcji]].
 - Pokazać, że triangulacji $(n+2)$-kąta wypukłego jest $c_n$. To ćwiczenie pojawia się u Charalambidesa^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 229 ].
 
 To tylko niektóre interpretacje; wiele więcej można znaleźć u Stanleya^[ [[stanley1999|Stanley (1999)]] ].
