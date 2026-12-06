@@ -1,0 +1,31 @@
+/* Środowiska matematyczne zapisywane jako callouty. */
+
+.callout[data-callout="definition"] {
+    --callout-color: 68, 138, 255;
+    --callout-icon: lucide-book-open;
+}
+
+.callout[data-callout="theorem"],
+.callout[data-callout="lemma"] {
+    --callout-color: 168, 130, 255;
+    --callout-icon: lucide-sigma;
+}
+
+.callout[data-callout="proof"] {
+    --callout-color: 140, 140, 140;
+    --callout-icon: lucide-check-square;
+}
+
+/* Etykieta rodzaju po prawej stronie tytułu. */
+.callout[data-callout="definition"] > .callout-title::after { content: "definicja"; }
+.callout[data-callout="theorem"] > .callout-title::after { content: "twierdzenie"; }
+.callout[data-callout="lemma"] > .callout-title::after { content: "lemat"; }
+
+.callout[data-callout="definition"] > .callout-title::after,
+.callout[data-callout="theorem"] > .callout-title::after,
+.callout[data-callout="lemma"] > .callout-title::after {
+    margin-left: auto;
+    font-size: var(--font-smallest);
+    font-weight: normal;
+    opacity: 0.7;
+}

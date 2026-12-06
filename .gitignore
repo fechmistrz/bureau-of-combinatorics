@@ -1,0 +1,20 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.claude/settings.local.json
+
+# Obsidian: stan okna i układ paneli
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Obsidian: ustawienia osobiste (przełączniki wtyczek, graf, zakładki).
+.obsidian/core-plugins.json
+.obsidian/graph.json
+.obsidian/bookmarks.json
+
+.obsidian/app.json
+
+.obsidian/plugins/
+
+# Kosz Obsidiana
+.trash/

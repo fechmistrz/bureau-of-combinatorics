@@ -1,0 +1,4 @@
+/* Tytułem artykułu jest nagłówek # w treści, więc chowamy nazwę pliku wyświetlaną nad notatką. */
+.inline-title {
+    display: none;
+}
