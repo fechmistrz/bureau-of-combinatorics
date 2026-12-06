@@ -250,6 +250,7 @@ kbd {
 
 .math.block { overflow-x: auto; overflow-y: hidden; margin: 1.1em 0; padding: 0.2em 0; text-align: center; }
 .math.inline { white-space: nowrap; }
+.math.inline:not(:has(.katex)) { white-space: normal; overflow-wrap: anywhere; }
 .katex { font-size: 1.04em; }
 
 code, pre { font-family: var(--font-mono); font-size: 0.86em; }
