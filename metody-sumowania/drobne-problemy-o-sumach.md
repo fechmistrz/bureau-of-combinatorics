@@ -28,4 +28,13 @@ Zadanie o ruinie gracza znajduje się u Charalambidesa^[ [[charalambides2002|Cha
 W przygotowaniu.
 
 %% W LaTeXu zadanie „ruina gracza” (exercise) miało tylko odwołanie do Charalambidesa, s. 242, bez treści. Położenie tego zadania w podrozdziale „Drobne problemy o sumach” jest domyślne (w wklejonym fragmencie stało obok twierdzenia Goldbacha). %%
+## Proste sumy
+
+Poniższe sumy czekają na opisanie; wszystkie mają przykłady u Charalambidesa:
+
+- suma ciągu arytmetycznego: [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 1.10;
+- suma kwadratów: [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 1.11;
+- suma ciągu geometrycznego: [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 1.13 (patrz też [[metoda-zaburzania|metoda zaburzania]]).
+
+%% Z pliku „Różne drobiazgi” w LaTeXu: te trzy odwołania stały bez treści, razem z algorytmem Gospera i Gospera–Zeilbergera (osobna notatka sumowanie-hipergeometryczne.md). %%
 %% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla klucza euler1737. %%
