@@ -76,9 +76,10 @@ MANIFEST = ".render-manifest.json"
 RECENT_LIMIT = 100  # tyle stron na „Ostatnich zmianach”
 SEARCH_TEXT_LIMIT = 30000  # tyle znaków treści jednej strony trafia do indeksu wyszukiwarki
 
-# Kolejność i nazwy działów (katalogów); katalogi spoza listy idą na koniec.
+# Nazwy działów (katalogów). Katalogi tematyczne (rekurencje/, partycje/, kolejne) idą na początek,
+# alfabetycznie według nazwy; działy pomocnicze z REFERENCE_SECTIONS zawsze na końcu, w tej kolejności.
 SECTION_TITLES = {"": "Pozostałe", "rekurencje": "Rekurencje", "osoby": "Osoby", "zrodla": "Źródła"}
-SECTION_ORDER = ["rekurencje", "osoby", "zrodla", ""]
+REFERENCE_SECTIONS = ["osoby", "zrodla", ""]
 
 CALLOUT_LABELS = {
     "definition": "definicja",
@@ -589,8 +590,10 @@ def group_by_section(pages: list[Page]) -> list[tuple[str, list[Page]]]:
     for page in pages:
         groups[page.section].append(page)
 
-    def order(section: str) -> tuple[int, str]:
-        return (SECTION_ORDER.index(section) if section in SECTION_ORDER else len(SECTION_ORDER), section)
+    def order(section: str) -> tuple[int, int, list[int]]:
+        if section in REFERENCE_SECTIONS:
+            return (1, REFERENCE_SECTIONS.index(section), [])
+        return (0, 0, pl_sort_key(section_name(section)))
 
     return [
         (section, sorted(groups[section], key=lambda p: pl_sort_key(p.title)))
