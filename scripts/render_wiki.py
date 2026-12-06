@@ -494,6 +494,34 @@ def page_text(tokens: list[Token]) -> str:
     return " ".join(plain_text(t) for t in tokens if t.type == "inline")
 
 
+def ensure_footnotes_heading(tokens: list[Token]) -> None:
+    """Lista przypisów zawsze ląduje na końcu strony. Obsidian pokazuje ją pod ręcznie wpisanym
+    nagłówkiem „## Przypisy”, ale gdy notatka go nie ma, przypisy wyglądałyby na część ostatniej
+    sekcji (i nie byłoby ich w spisie treści). Wtedy dodajemy nagłówek sami."""
+    block = next((i for i, t in enumerate(tokens) if t.type == "footnote_block_open"), None)
+    if block is None:
+        return
+    for i in range(block - 1, -1, -1):
+        if tokens[i].type == "heading_open":
+            if plain_text(tokens[i + 1]).casefold() == "przypisy":
+                return  # notatka ma własny nagłówek bezpośrednio nad przypisami
+            break
+    heading_open = Token("heading_open", "h2", 1)
+    heading_open.markup = "##"
+    heading_open.block = True
+    heading_open.attrSet("id", "przypisy")
+    inline = Token("inline", "", 0)
+    inline.content = "Przypisy"
+    text = Token("text", "", 0)
+    text.content = "Przypisy"
+    inline.children = [text]
+    inline.level = 1
+    heading_close = Token("heading_close", "h2", -1)
+    heading_close.markup = "##"
+    heading_close.block = True
+    tokens[block:block] = [heading_open, inline, heading_close]
+
+
 def build_toc(tokens: list[Token]) -> str:
     """Spis treści z nagłówków h2/h3 (h3 zagnieżdżone pod ostatnim h2); pusty, gdy sekcji jest mniej niż dwie."""
     entries = []
@@ -900,6 +928,7 @@ def build(out: Path) -> None:
     for page in pages:
         page.env = {"page": page, "index": index, "links": set(), "missing": set()}
         page.tokens = md.parse(page.body, page.env)
+        ensure_footnotes_heading(page.tokens)
         page.title = extract_title(page.tokens) or page.stem
         page.text = page_text(page.tokens)
         page.history = read_history(git, page.rel)
