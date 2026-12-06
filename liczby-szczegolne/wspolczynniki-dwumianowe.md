@@ -51,7 +51,7 @@ Na ile sposobów można wybrać $k$-elementowy podzbiór zbioru $[n]$ tak, by ni
 
 %% Etykieta w LaTeXu: podzbiory_bez_pary_kolejnych. Zadanie pochodzi od Aignera^[ćwiczenie 1.8] i Charalambidesa^[przykład 2.28]. Wskazówki z LaTeXa: f(n,k) = C(n-k+1,k), suma po k daje F_{n+2} (liczby Fibonacciego); sprawdzone zliczaniem dla n ≤ 12. %%
 
-Zadanie pochodzi od Aignera^[ [[aigner2007|Aigner, A course in enumeration]], ćwiczenie 1.8 ] i Charalambidesa^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 2.28 ].
+Zadanie pochodzi od Aignera^[ [[aigner2007|Aigner, A course in enumeration]], ćwiczenie 1.8 ] i Charalambidesa^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], przykład 2.28 ]; rozwiązanie z bijekcją jest w notatce o [[kombinacje|kombinacjach]].
 
 ## Podstawowe tożsamości
 

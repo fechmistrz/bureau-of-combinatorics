@@ -30,6 +30,7 @@ $$
 F_n = \frac{\varphi^n - (1-\varphi)^n}{\sqrt{5}}, \qquad \varphi = \frac{1 + \sqrt{5}}{2}.
 $$
 Pierwszy raz wzór opublikował [[daniel-bernoulli|Daniel Bernoulli]] w 1728 roku, ale potem został zapomniany (wzór, nie Daniel) i odkryty jeszcze raz przez [[jacques-binet|Jacques'a Bineta]] w 1843 roku.
+Wzór wynika też z rozkładu funkcji tworzącej ciągu Fibonacciego na ułamki proste, patrz [[rozwiazywanie-rekurencji-funkcjami-tworzacymi|Rozwiązywanie rekurencji funkcjami tworzącymi]].
 
 %% Z LaTeXa (\index): wzór Bineta. %%
 %% TODO (osoby): brakuje notatek w osoby/ dla leonardo-fibonacci, jean-dominique-cassini, johannes-kepler, eugene-catalan, daniel-bernoulli, jacques-binet. %%
