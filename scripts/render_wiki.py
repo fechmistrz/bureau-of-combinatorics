@@ -646,36 +646,28 @@ def build_excerpt(md: MarkdownIt, page: Page, index: Index) -> str:
 GF = "https://fonts.googleapis.com/css2?"
 SKINS = [
     {
-        "id": "wydawniczy",
-        "name": "Wydawniczy",
-        "note": "Szeryfy i biały papier, jak dobry podręcznik",
-        "fonts": GF + "family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700"
-        "&family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap",
-        "sw": ("#fafaf7", "#1a1d24", "#8c2a3b"),
+        "id": "szeryf",
+        "name": "Szeryfowy",
+        "note": "Source Serif 4, jak dobra książka",
+        "fonts": GF + "family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700"
+        "&family=Inter:wght@400..650&family=JetBrains+Mono:wght@400;500&display=swap",
+        "sw": ("#ffffff", "#1b1c1f", "#7b2d3b"),
     },
     {
-        "id": "nowoczesny",
-        "name": "Nowoczesny",
-        "note": "Bezszeryfowy, chłodny, jak dokumentacja programistyczna",
-        "fonts": GF + "family=Bricolage+Grotesque:opsz,wght@12..96,500..800"
-        "&family=Figtree:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500&display=swap",
-        "sw": ("#f6f7fb", "#161a2b", "#3b5bdb"),
+        "id": "grotesk",
+        "name": "Bezszeryfowy",
+        "note": "Inter, jeden krój do wszystkiego",
+        "fonts": GF + "family=Inter:ital,opsz,wght@0,14..32,400..750;1,14..32,400..600"
+        "&family=JetBrains+Mono:wght@400;500&display=swap",
+        "sw": ("#ffffff", "#1b1c1f", "#2b59d9"),
     },
     {
-        "id": "pastelowy",
-        "name": "Pastelowy",
-        "note": "Jasny, miękki, z kolorami działów",
-        "fonts": GF + "family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600"
-        "&family=Nunito:ital,wght@0,400..800;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap",
-        "sw": ("#fbf9ff", "#2b2540", "#7a5af8"),
-    },
-    {
-        "id": "biuro",
-        "name": "Biuro",
-        "note": "Kartoteka i formularze, maszynowy krój pisma",
-        "fonts": GF + "family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400"
-        "&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap",
-        "sw": ("#e9ece2", "#20241f", "#1d4d3f"),
+        "id": "plex",
+        "name": "Techniczny",
+        "note": "IBM Plex Sans i Mono",
+        "fonts": GF + "family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500"
+        "&family=IBM+Plex+Mono:wght@400;500&display=swap",
+        "sw": ("#ffffff", "#1b1c1f", "#0a7c6e"),
     },
 ]
 DEFAULT_SKIN = SKINS[0]["id"]
