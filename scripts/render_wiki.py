@@ -514,6 +514,41 @@ def page_text(tokens: list[Token]) -> str:
     return " ".join(plain_text(t) for t in tokens if t.type == "inline")
 
 
+FOOTNOTE_ITEM_RE = re.compile(r'<li id="(fn[^"]+)" class="footnote-item">(.*?)</li>', re.S)
+FOOTNOTE_PAGE_RE = re.compile(r"((?:ss?|pp?|str)\.\s*\d[\d\u2013\u2014\-, ]*\w?)\s*$")
+
+
+def inline_page_numbers(page_html: str) -> str:
+    """Wstawia numer strony do znacznika przypisu w tekście: „[3]” → „[3, s. 413]”.
+
+    Numer strony bierzemy z treści przypisu (końcówka w rodzaju „, s. 413” lub „s. 895–912”),
+    więc w notatkach nic nie trzeba zmieniać. Przypis bez numeru strony zostaje zwykłym „[3]”.
+    """
+    pages: dict[str, str] = {}
+    for fid, body in FOOTNOTE_ITEM_RE.findall(page_html):
+        text = re.sub(r"<a [^>]*footnote-backref[^>]*>.*?</a>", "", body, flags=re.S)
+        text = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\u00a0", " ").strip()
+        m = FOOTNOTE_PAGE_RE.search(text)
+        if m:
+            pages[fid] = m.group(1).strip()
+    if not pages:
+        return page_html
+
+    def put(m: re.Match) -> str:
+        page = pages.get(m.group(1))
+        if not page:
+            return m.group(0)
+        return (
+            f'<sup class="footnote-ref has-page"><a href="#{m.group(1)}" id="{m.group(2)}">'
+            f"[{m.group(3).split(':')[0]}, {esc(page)}]</a></sup>"
+        )
+
+    return re.sub(
+        r'<sup class="footnote-ref"><a href="#(fn[^"]+)" id="([^"]+)">\[([^\]]+)\]</a></sup>', put, page_html
+    )
+
+
+
 def ensure_footnotes_heading(tokens: list[Token]) -> None:
     """Lista przypisów zawsze ląduje na końcu strony. Obsidian pokazuje ją pod ręcznie wpisanym
     nagłówkiem „## Przypisy”, ale gdy notatka go nie ma, przypisy wyglądałyby na część ostatniej
@@ -1313,7 +1348,7 @@ def build(out: Path) -> None:
 
     # Faza 2: render HTML i zbieranie linków.
     for page in pages:
-        page.html = md.renderer.render(page.tokens, md.options, page.env)
+        page.html = inline_page_numbers(md.renderer.render(page.tokens, md.options, page.env))
         page.excerpt = build_excerpt(md, page, index)
         for name in sorted(page.env["missing"]):
             warn(f"{page.rel}: link do nieistniejącej strony [[{name}]]")
