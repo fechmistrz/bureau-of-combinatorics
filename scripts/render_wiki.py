@@ -9,14 +9,18 @@ assets/ (style.css, site.js, search.json), a także ukryty .render-manifest.json
 dzięki któremu kolejne uruchomienia usuwają strony po usuniętych lub przemianowanych
 notatkach. Źródłowe pliki .md nigdy nie są tam kopiowane.
 
-Układ serwisu (struktura z Wikipedii, typografia z nLab; patrz uwagi w assets/style.css):
-  index.html               strona główna: działy z listami artykułów
-  <nazwa-notatki>.html     artykuł: tytuł z zakładkami, spis treści z boku, treść szeryfowa
-                           (pasuje do wzorów), stopka z metadanymi z gita, zwinięte listy linków
+Układ serwisu (menu boczne z działami, treść pośrodku, z prawej spis treści i powiązania):
+  index.html               strona główna: wyszukiwarka, kafelki działów, ostatnio zmienione
+  <nazwa-notatki>.html     artykuł: nagłówek z metadanymi, treść, poprzednia/następna w dziale,
+                           stopka z metadanymi z gita; z prawej „Na tej stronie”, mapa linków,
+                           „Linkują tutaj” i „Linkuje do”
   historia/<nazwa>.html    historia artykułu: commity, autorzy, daty, opisy
-  wszystkie.html           wszystkie strony pogrupowane w działy
+  wszystkie.html           wszystkie strony pogrupowane w działy, z filtrem
   ostatnie-zmiany.html     strony od ostatnio zmienionych
-  assets/search.json       indeks wyszukiwarki (po tytułach i treści), obsługiwany w site.js
+  assets/nav.js            tytuły, działy, pierwsze zdania i linki (menu, podglądy linków, mapa linków)
+  assets/search.js         pełny tekst do wyszukiwarki (ładowany przy pierwszym szukaniu)
+  assets/style.css         układ i komponenty
+  assets/skins.css         cztery warianty wyglądu (fonty, kolory, ozdobniki) przełączane w „Wygląd”
 
 Co robi:
   * renderuje notatki .md śledzone przez gita (git ls-files), z pominięciem README.md
@@ -24,12 +28,14 @@ Co robi:
     venv/ czy node_modules/ leżące w repozytorium nie psują budowania;
   * [[wikilinki]] (z aliasem, #nagłówkiem, #^blokiem) jako linki w przód;
     cele, które nie istnieją, są czerwone (klasa .missing);
-  * na każdej stronie zwinięte sekcje „Linkują tutaj” (linki wstecz) i „Linkuje do”;
+  * linki wstecz („Linkują tutaj”) i w przód („Linkuje do”) w prawym panelu;
   * $LaTeX$ i $$LaTeX$$ (renderowane w przeglądarce przez KaTeX);
   * przypisy ([^x] i inline ^[...]), calloutsy Obsidiana, identyfikatory
     bloków (^id), komentarze %% ... %%;
   * metadane z gita dla każdego pliku osobno: autorzy, pierwszy i ostatni commit
     i liczba commitów.
+  * dane do nawigacji w przeglądarce jako zwykłe skrypty (nie fetch), więc serwis działa
+    też otwarty z dysku (file://).
 
 Wymagania: pip install -r scripts/requirements.txt oraz git (w PATH albo
 w zmiennej środowiskowej GIT_EXE). Repozytorium nie może być płytkim klonem,
@@ -72,7 +78,7 @@ KATEX_URL = f"https://cdn.jsdelivr.net/npm/katex@{KATEX_VERSION}/dist"
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 ASSETS_SRC = SCRIPT_DIR / "wiki_assets"
-ASSET_FILES = ["style.css", "site.js"]
+ASSET_FILES = ["style.css", "skins.css", "site.js"]
 
 SKIP_DIRS = {"scripts"}  # poza tym pomijamy każdy katalog zaczynający się od kropki
 SKIP_FILES = {"README.md"}  # tylko w korzeniu repozytorium
@@ -231,6 +237,8 @@ class Page:
     tokens: list[Token] = field(default_factory=list)
     env: dict = field(default_factory=dict)
     html: str = ""
+    excerpt: str = ""  # pierwsze zdania (HTML z samymi wzorami i wyróżnieniami), do podglądów linków
+    words: int = 0
     history: History | None = None
 
     @property
@@ -384,12 +392,12 @@ def _convert_callout(tokens: list[Token], i: int, match: re.Match) -> None:
     tokens[i].attrSet("data-callout", kind)
 
     title_open = Token("callout_title_open", "div", 1)
-    title_open.attrSet("class", "callout-title")
+    title_open.attrSet("class", "callout-title" if title or not label else "callout-title is-bare")
     if label:  # etykieta rodzaju po prawej stronie tytułu (CSS: attr(data-label))
         title_open.attrSet("data-label", label)
     title_open.block, title_open.level = True, level + 1
     title_inline = Token("inline", "", 0)
-    title_inline.content = title or (label or kind).capitalize()
+    title_inline.content = title or ("" if label else kind.capitalize())  # bez tytułu: sama etykieta
     title_inline.children = []
     title_inline.level = level + 2
     title_close = Token("callout_title_close", "div", -1)
@@ -454,6 +462,16 @@ def math_block_interrupting(rule):
     return wrapped
 
 
+def render_link_open(self, tokens, idx, options, env) -> str:
+    """Linki zewnętrzne dostają klasę „ext” i otwierają się w nowej karcie."""
+    token = tokens[idx]
+    if re.match(r"https?://", str(token.attrGet("href") or "")):
+        token.attrSet("class", "ext")
+        token.attrSet("target", "_blank")
+        token.attrSet("rel", "noopener")
+    return self.renderToken(tokens, idx, options, env)
+
+
 def make_markdown() -> MarkdownIt:
     md = MarkdownIt("commonmark", {"html": False})
     md.enable(["table", "strikethrough"])
@@ -483,6 +501,7 @@ def make_markdown() -> MarkdownIt:
     md.core.ruler.after("block", "callouts", callout_rule)
     md.core.ruler.after("callouts", "block_ids", block_id_rule)
     md.add_render_rule("wikilink", render_wikilink)
+    md.add_render_rule("link_open", render_link_open)
     return md
 
 
@@ -507,6 +526,41 @@ def extract_title(tokens: list[Token]) -> str:
 
 def page_text(tokens: list[Token]) -> str:
     return " ".join(plain_text(t) for t in tokens if t.type == "inline")
+
+
+FOOTNOTE_ITEM_RE = re.compile(r'<li id="(fn[^"]+)" class="footnote-item">(.*?)</li>', re.S)
+FOOTNOTE_PAGE_RE = re.compile(r"((?:ss?|pp?|str)\.\s*\d[\d\u2013\u2014\-, ]*\w?)\s*$")
+
+
+def inline_page_numbers(page_html: str) -> str:
+    """Wstawia numer strony do znacznika przypisu w tekście: „[3]” → „[3, s. 413]”.
+
+    Numer strony bierzemy z treści przypisu (końcówka w rodzaju „, s. 413” lub „s. 895–912”),
+    więc w notatkach nic nie trzeba zmieniać. Przypis bez numeru strony zostaje zwykłym „[3]”.
+    """
+    pages: dict[str, str] = {}
+    for fid, body in FOOTNOTE_ITEM_RE.findall(page_html):
+        text = re.sub(r"<a [^>]*footnote-backref[^>]*>.*?</a>", "", body, flags=re.S)
+        text = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\u00a0", " ").strip()
+        m = FOOTNOTE_PAGE_RE.search(text)
+        if m:
+            pages[fid] = m.group(1).strip()
+    if not pages:
+        return page_html
+
+    def put(m: re.Match) -> str:
+        page = pages.get(m.group(1))
+        if not page:
+            return m.group(0)
+        return (
+            f'<sup class="footnote-ref has-page"><a href="#{m.group(1)}" id="{m.group(2)}">'
+            f"[{m.group(3).split(':')[0]}, {esc(page)}]</a></sup>"
+        )
+
+    return re.sub(
+        r'<sup class="footnote-ref"><a href="#(fn[^"]+)" id="([^"]+)">\[([^\]]+)\]</a></sup>', put, page_html
+    )
+
 
 
 def ensure_footnotes_heading(tokens: list[Token]) -> None:
@@ -573,27 +627,158 @@ def build_toc(tokens: list[Token]) -> str:
     return "\n".join(out) + "\n"
 
 
+EXCERPT_CHARS = 220  # tyle znaków pierwszego akapitu trafia do podglądu linku
+
+
+def build_excerpt(md: MarkdownIt, page: Page, index: Index) -> str:
+    """Pierwszy akapit strony (poza calloutami, listami itp.) jako krótki HTML do podglądu linku:
+    zostają wzory, kod i wyróżnienia; linki i przypisy tracą swoje znaczniki, tekst zostaje."""
+    tokens = page.tokens
+    inline = next(
+        (
+            tokens[i + 1]
+            for i, t in enumerate(tokens)
+            if t.type == "paragraph_open" and t.level == 0 and i + 1 < len(tokens) and tokens[i + 1].children
+        ),
+        None,
+    )
+    if inline is None:
+        return ""
+    out: list[Token] = []
+    used = 0
+    for child in inline.children or []:
+        kind = child.type
+        if kind in ("footnote_ref", "link_open", "link_close"):
+            continue
+        if kind == "wikilink":
+            dest = index.resolve(child.meta["target"].partition("#")[0]) if child.meta["target"].partition("#")[0].strip() else page
+            text = child.meta["label"] or (dest.title if dest else child.meta["target"])
+            child = Token("text", "", 0)
+            child.content = text
+            kind = "text"
+        elif kind in ("softbreak", "hardbreak"):
+            child = Token("text", "", 0)
+            child.content = " "
+            kind = "text"
+        remaining = EXCERPT_CHARS - used
+        if kind == "text" and len(child.content) > remaining:
+            cut = child.content[:remaining].rsplit(" ", 1)[0].rstrip(" ,;:(")
+            child = Token("text", "", 0)
+            child.content = cut + "…"
+            out.append(child)
+            used = EXCERPT_CHARS
+            break
+        out.append(child)
+        used += len(child.content)
+        if used >= EXCERPT_CHARS:
+            break
+    # zamknij niedomknięte wyróżnienia
+    depth = []
+    for t in out:
+        if t.nesting == 1:
+            depth.append(t.type.replace("_open", "_close"))
+        elif t.nesting == -1 and depth:
+            depth.pop()
+    for close in reversed(depth):
+        tok = Token(close, "em" if close.startswith("em") else "strong", -1)
+        out.append(tok)
+    return md.renderer.renderInline(out, md.options, page.env).strip()
+
+
 # --------------------------------------------------------------------------- #
 # Szablony HTML
 # --------------------------------------------------------------------------- #
 
-# Uruchamiany w <head> przed wczytaniem CSS, żeby zapamiętane ustawienia wyglądu (rozmiar
-# tekstu, szerokość, kolor, widoczność paneli) były zastosowane bez migotania strony.
+# Warianty wyglądu. Każdy ma własne fonty (ładowane z Google Fonts tylko dla wybranego wariantu)
+# i własną paletę w assets/skins.css. „sw” to trzy kolory próbki w okienku „Wygląd”:
+# tło, tusz, akcent.
+GF = "https://fonts.googleapis.com/css2?"
+SKINS = [
+    {
+        "id": "szeryf",
+        "name": "Szeryfowy",
+        "note": "Source Serif 4, jak dobra książka",
+        "fonts": GF + "family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700"
+        "&family=Inter:wght@400..650&family=JetBrains+Mono:wght@400;500&display=swap",
+        "sw": ("#ffffff", "#1b1c1f", "#7b2d3b"),
+    },
+    {
+        "id": "grotesk",
+        "name": "Bezszeryfowy",
+        "note": "Inter, jeden krój do wszystkiego",
+        "fonts": GF + "family=Inter:ital,opsz,wght@0,14..32,400..750;1,14..32,400..600"
+        "&family=JetBrains+Mono:wght@400;500&display=swap",
+        "sw": ("#ffffff", "#1b1c1f", "#2b59d9"),
+    },
+    {
+        "id": "plex",
+        "name": "Techniczny",
+        "note": "IBM Plex Sans i Mono",
+        "fonts": GF + "family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500"
+        "&family=IBM+Plex+Mono:wght@400;500&display=swap",
+        "sw": ("#ffffff", "#1b1c1f", "#0a7c6e"),
+    },
+]
+DEFAULT_SKIN = SKINS[0]["id"]
+
+# Uruchamiany w <head> przed wczytaniem CSS, żeby zapamiętane ustawienia wyglądu (wariant,
+# rozmiar tekstu, szerokość, kolor) były zastosowane bez migotania strony. Dokłada też
+# arkusz z fontami wybranego wariantu.
 BOOT_SCRIPT = (
     '(function(){var d=document.documentElement;d.className=d.className.replace("no-js","js");'
     'function g(k){try{return localStorage.getItem("wiki-"+k)}catch(e){return null}}'
-    'var w=window.matchMedia&&matchMedia("(min-width: 64rem)").matches;'
+    "var F=window.WIKI_FONTS=" + json.dumps({s["id"]: s["fonts"] for s in SKINS}) + ";"
+    'var s=g("skin");if(!F[s])s="' + DEFAULT_SKIN + '";d.dataset.skin=s;'
     'd.dataset.text=g("text")||"standard";d.dataset.width=g("width")||"standard";'
-    'd.dataset.theme=g("theme")||"auto";d.dataset.toc=g("toc")||(w?"on":"off");'
-    'd.dataset.appearance="off";})();'  # okienko „Wygląd” zawsze startuje zamknięte
+    'd.dataset.theme=g("theme")||"auto";'
+    'var q=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;'
+    'function m(){var t=d.dataset.theme;d.dataset.mode=(t==="dark"||(t==="auto"&&q&&q.matches))?"dark":"light"}'
+    "m();if(q&&q.addEventListener)q.addEventListener(\"change\",m);"
+    'var l=document.createElement("link");l.rel="stylesheet";l.id="skin-fonts";l.href=F[s];'
+    "document.head.appendChild(l);"
+    'd.dataset.appearance="off";d.dataset.sidebar="off";d.dataset.rail="off";d.dataset.palette="off";})();'
 )
 
 H1_RE = re.compile(r"<h1\b[^>]*>.*?</h1>\s*", re.S)
 
+ICONS = {
+    "search": '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+    "menu": '<path d="M4 7h16M4 12h16M4 17h10"/>',
+    "toc": '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    "text": '<path d="m3 18 5-12 5 12M5 14h6M15 18l3.5-8L22 18M16.2 15.5h4.6"/>',
+    "close": '<path d="M6 6l12 12M18 6 6 18"/>',
+    "prev": '<path d="M15 5l-7 7 7 7"/>',
+    "next": '<path d="M9 5l7 7-7 7"/>',
+    "shuffle": '<path d="M3 7h3c5 0 6 10 11 10h4M3 17h3c1.6 0 2.8-.7 3.8-1.8M21 7h-4c-1.6 0-2.8.7-3.8 1.8M18 4l3 3-3 3M18 14l3 3-3 3"/>',
+    "clock": '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+}
+
+
+def icon(name: str, cls: str = "") -> str:
+    extra = f" {cls}" if cls else ""
+    return (
+        f'<svg class="ico{extra}" viewBox="0 0 24 24" width="20" height="20" fill="none" '
+        f'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" '
+        f'aria-hidden="true">{ICONS[name]}</svg>'
+    )
+
+
+# Znak serwisu: trójkąt Pascala z zaznaczonym 2 = 1 + 1.
+BRAND_MARK = (
+    '<svg class="mark" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">'
+    '<circle cx="12" cy="4.5" r="2.1"/><circle cx="7.5" cy="12" r="2.1"/><circle cx="16.5" cy="12" r="2.1"/>'
+    '<circle cx="3.2" cy="19.5" r="2.1"/><circle class="accent" cx="12" cy="19.5" r="2.1"/>'
+    '<circle cx="20.8" cy="19.5" r="2.1"/></svg>'
+)
 
 # Nazwy działów wzięte z tytułów stron-zbiorczych: notatka o nazwie takiej jak katalog
 # (np. liczby-szczegolne/liczby-szczegolne.md) nadaje nazwę całemu działowi, z polskimi znakami.
 SECTION_FROM_PAGES: dict[str, str] = {}
+# Strona-wizytówka działu (ta o nazwie takiej jak katalog), jeśli istnieje.
+SECTION_HOME: dict[str, str] = {}
+# Kolejność działów (wynik group_by_section), potrzebna na każdej stronie do menu bocznego.
+SITE_GROUPS: list[tuple[str, list["Page"]]] = []
+SECTION_COLORS = 8  # tyle odcieni działów przewidują skiny (--sec-0 … --sec-7)
 
 
 def section_name(section: str) -> str:
@@ -608,6 +793,15 @@ def section_id(section: str) -> str:
     return "dzial-" + (quote(slugify(section)) if section else "pozostale")
 
 
+def section_url(section: str, root: str = "") -> str:
+    home = SECTION_HOME.get(section)
+    return f"{root}{home}" if home else f"{root}wszystkie.html#{section_id(section)}"
+
+
+def section_index(section: str) -> int:
+    return next((i for i, (s, _) in enumerate(SITE_GROUPS) if s == section), 0)
+
+
 def group_by_section(pages: list[Page]) -> list[tuple[str, list[Page]]]:
     groups: dict[str, list[Page]] = defaultdict(list)
     for page in pages:
@@ -618,77 +812,185 @@ def group_by_section(pages: list[Page]) -> list[tuple[str, list[Page]]]:
             return (1, REFERENCE_SECTIONS.index(section), [])
         return (0, 0, pl_sort_key(section_name(section)))
 
+    # W dziale najpierw wizytówka (notatka o nazwie katalogu), potem reszta alfabetycznie.
     return [
-        (section, sorted(groups[section], key=lambda p: pl_sort_key(p.title)))
+        (
+            section,
+            sorted(groups[section], key=lambda p: (p.stem != section, pl_sort_key(p.title))),
+        )
         for section in sorted(groups, key=order)
     ]
 
 
-def topbar(root: str, has_toc: bool) -> str:
-    toc_button = (
-        '<button type="button" class="icon-btn" data-toggle="toc" '
-        'aria-label="Pokaż lub ukryj spis treści" title="Spis treści">☰</button>\n'
-        if has_toc
-        else ""
-    )
+def plural_pages(n: int) -> str:
+    return f"{n} {plural(n, 'strona', 'strony', 'stron')}"
+
+
+def tree_html(current: Page | None, root: str) -> str:
+    """Menu boczne: działy jako rozwijane gałęzie. Rozwinięty jest tylko dział bieżącej strony
+    (reszta dosypuje się w przeglądarce z assets/nav.js), dzięki czemu HTML strony nie rośnie
+    razem z liczbą notatek."""
+    out = []
+    for i, (section, group) in enumerate(SITE_GROUPS):
+        is_current = current is not None and current.section == section
+        items = ""
+        if is_current:
+            rows = []
+            for p in group:
+                mark = ' aria-current="page"' if p is current else ""
+                rows.append(f'<li><a href="{root}{p.url}"{mark}>{esc(p.title)}</a></li>')
+            items = "".join(rows)
+        open_attr = " open" if is_current else ""
+        lazy = "" if is_current else " data-lazy"
+        out.append(
+            f'<details class="tree-sec" data-i="{i}" data-c="{i % SECTION_COLORS}"{open_attr}>'
+            f'<summary><span class="dot"></span><span class="sec-name">{esc(section_name(section))}</span>'
+            f'<span class="count">{len(group)}</span></summary><ul{lazy}>{items}</ul></details>'
+        )
+    return "\n".join(out)
+
+
+def topbar(root: str, crumbs: list[tuple[str, str]]) -> str:
+    parts = []
+    for i, (label, href) in enumerate(crumbs):
+        last = i == len(crumbs) - 1
+        if last or not href:
+            parts.append(f'<span class="crumb" aria-current="page">{esc(label)}</span>')
+        else:
+            parts.append(f'<a class="crumb" href="{href}">{esc(label)}</a>')
+    trail = '<span class="sep" aria-hidden="true">/</span>'.join(parts)
     return f"""<header class="topbar">
-{toc_button}<a class="brand" href="{root}index.html">{esc(SITE_TITLE)}</a>
-<form class="search" role="search">
-<input type="search" placeholder="Szukaj w serwisie" aria-label="Szukaj w serwisie" autocomplete="off">
-<ul class="search-results" hidden></ul>
-</form>
-<nav class="topnav" aria-label="Nawigacja">
+<button type="button" class="icon-btn menu-btn" data-open="sidebar" aria-label="Menu">{icon("menu")}</button>
+<a class="brand brand-compact" href="{root}index.html">{BRAND_MARK}</a>
+<nav class="crumbs" aria-label="Położenie">{trail}</nav>
+<div class="top-actions">
+<button type="button" class="icon-btn" data-open="palette" aria-label="Szukaj (Ctrl+K)" title="Szukaj (Ctrl+K)">{icon("search")}</button>
+<button type="button" class="icon-btn" data-toggle="appearance" aria-label="Wygląd" title="Wygląd">{icon("text")}</button>
+<button type="button" class="icon-btn rail-btn" data-open="rail" aria-label="Na tej stronie i powiązania" title="Na tej stronie">{icon("toc")}</button>
+</div>
+<div class="progress" aria-hidden="true"><i></i></div>
+</header>"""
+
+
+def sidebar(root: str, current: Page | None) -> str:
+    return f"""<aside class="sidebar" id="sidebar" aria-label="Menu serwisu">
+<div class="sb-head">
+<a class="brand" href="{root}index.html">{BRAND_MARK}<span class="brand-name">{esc(SITE_TITLE)}</span></a>
+<button type="button" class="icon-btn sb-close" data-close="sidebar" aria-label="Zamknij menu">{icon("close")}</button>
+</div>
+<button type="button" class="sb-search" data-open="palette">{icon("search")}<span>Szukaj</span><kbd>Ctrl K</kbd></button>
+<nav class="tree" aria-label="Działy">
+{tree_html(current, root)}
+</nav>
+<div class="sb-foot">
 <a href="{root}wszystkie.html">Wszystkie strony</a>
 <a href="{root}ostatnie-zmiany.html">Ostatnie zmiany</a>
-</nav>
-<button type="button" class="icon-btn" data-toggle="appearance" aria-label="Pokaż lub ukryj ustawienia wyglądu" title="Wygląd">Aa</button>
-</header>"""
+<button type="button" class="link-btn" data-random>{icon("shuffle")}Losowa strona</button>
+</div>
+</aside>"""
 
 
 def radio_group(key: str, label: str, options: list[tuple[str, str]]) -> str:
     items = "\n".join(
-        f'<label><input type="radio" name="{key}" value="{value}" data-setting="{key}"> {esc(text)}</label>'
+        f'<label><input type="radio" name="{key}" value="{value}" data-setting="{key}"><span>{esc(text)}</span></label>'
         for value, text in options
     )
-    return f"<fieldset>\n<legend>{esc(label)}</legend>\n{items}\n</fieldset>"
+    return f'<fieldset class="seg">\n<legend>{esc(label)}</legend>\n<div class="seg-row">{items}</div>\n</fieldset>'
 
 
 def appearance_panel() -> str:
+    cards = "\n".join(
+        f'<label class="skin-card" style="--sw-bg:{s["sw"][0]};--sw-ink:{s["sw"][1]};--sw-accent:{s["sw"][2]}">'
+        f'<input type="radio" name="skin" value="{s["id"]}" data-setting="skin">'
+        f'<span class="skin-sw" aria-hidden="true"><i></i><i></i><i></i></span>'
+        f'<span class="skin-txt"><b>{esc(s["name"])}</b><small>{esc(s["note"])}</small></span></label>'
+        for s in SKINS
+    )
     groups = "\n".join(
         [
-            radio_group("text", "Tekst", [("small", "Mały"), ("standard", "Standardowy"), ("large", "Duży")]),
-            radio_group("width", "Szerokość", [("standard", "Standardowa"), ("wide", "Szeroka")]),
-            radio_group("theme", "Kolor", [("auto", "Automatyczny"), ("light", "Jasny"), ("dark", "Ciemny")]),
+            radio_group("theme", "Kolor", [("auto", "Auto"), ("light", "Jasny"), ("dark", "Ciemny")]),
+            radio_group("text", "Tekst", [("small", "Mały"), ("standard", "Średni"), ("large", "Duży")]),
+            radio_group("width", "Szerokość", [("standard", "Wąska"), ("wide", "Szeroka")]),
         ]
     )
     return f"""<aside class="popover appearance-panel" aria-label="Wygląd">
-<div class="panel-head"><span class="panel-title">Wygląd</span><button type="button" class="link-btn" data-hide="appearance">zamknij</button></div>
+<div class="panel-head"><span class="panel-title">Wygląd</span><button type="button" class="icon-btn" data-close="appearance" aria-label="Zamknij">{icon("close")}</button></div>
+<fieldset class="skins"><legend>Wariant</legend>
+{cards}
+</fieldset>
 {groups}
 </aside>
 """
 
 
-def toc_panel(toc: str) -> str:
-    if not toc:
+def palette_dialog() -> str:
+    return f"""<div class="palette" id="palette" hidden>
+<div class="palette-scrim" data-close="palette"></div>
+<div class="palette-box" role="dialog" aria-modal="true" aria-label="Szukaj w serwisie">
+<div class="palette-input">{icon("search")}<input type="search" id="palette-q" placeholder="Szukaj stron i treści" aria-label="Szukaj w serwisie" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+<ul class="palette-list" id="palette-list" role="listbox"></ul>
+<div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> wybór</span><span><kbd>Enter</kbd> otwórz</span><span><kbd>/</kbd> lub <kbd>Ctrl K</kbd> w każdej chwili</span></div>
+</div>
+</div>
+"""
+
+
+def rail_links(heading: str, pages: list[Page], root: str, kind: str) -> str:
+    if not pages:
         return ""
-    return f"""<aside class="panel toc-panel" aria-label="Spis treści">
-<div class="panel-head"><span class="panel-title">Spis treści</span><button type="button" class="link-btn" data-hide="toc">ukryj</button></div>
-<nav class="toc">
-{toc}</nav>
-</aside>
+    items = "\n".join(
+        f'<li><a class="wikilink" href="{root}{p.url}">{esc(p.title)}</a></li>'
+        for p in sorted(pages, key=lambda p: pl_sort_key(p.title))
+    )
+    return (
+        f'<section class="rail-block rail-links" data-kind="{kind}">'
+        f'<h2 class="rail-title">{heading} <span class="count">{len(pages)}</span></h2>\n<ul>\n{items}\n</ul></section>\n'
+    )
+
+
+def rail_panel(toc: str, backlinks: list[Page], outgoing: list[Page], root: str, graph: bool) -> str:
+    toc_block = (
+        f'<section class="rail-block toc-block"><h2 class="rail-title">Na tej stronie</h2>\n'
+        f'<nav class="toc" aria-label="Spis treści">\n{toc}</nav></section>\n'
+        if toc
+        else ""
+    )
+    graph_block = (
+        '<section class="rail-block graph-block" data-graph hidden><h2 class="rail-title">Powiązania</h2>'
+        '<div class="graph" role="img" aria-label="Mapa linków wokół tej strony"></div>'
+        '<p class="graph-legend"><span class="lg-out">linkuje do</span><span class="lg-in">linkują tutaj</span></p></section>\n'
+        if graph
+        else ""
+    )
+    body = (
+        toc_block
+        + graph_block
+        + rail_links("Linkują tutaj", backlinks, root, "in")
+        + rail_links("Linkuje do", outgoing, root, "out")
+    )
+    if not body:
+        return ""
+    return f"""<aside class="rail" id="rail" aria-label="Spis treści i powiązania">
+<div class="rail-head"><span class="panel-title">Na tej stronie</span><button type="button" class="icon-btn" data-close="rail" aria-label="Zamknij">{icon("close")}</button></div>
+{body}</aside>
 """
 
 
 def page_shell(
-    title: str, main: str, *, root: str = "", author: str = "", with_math: bool = False, toc: str = ""
+    title: str,
+    main: str,
+    *,
+    root: str = "",
+    crumbs: list[tuple[str, str]] | None = None,
+    current: Page | None = None,
+    rail: str = "",
+    author: str = "",
+    kind: str = "page",
 ) -> str:
     author_meta = f'<meta name="author" content="{esc(author)}">\n' if author else ""
-    math_head = (
-        f'<link rel="stylesheet" href="{KATEX_URL}/katex.min.css">\n'
-        f'<script defer src="{KATEX_URL}/katex.min.js"></script>\n'
-        if with_math
-        else ""
-    )
+    crumbs = crumbs if crumbs is not None else [(SITE_TITLE, "")]
+    section = current.section if current else ""
+    body_color = f' data-c="{section_index(section) % SECTION_COLORS}"' if current else ""
     return f"""<!doctype html>
 <html lang="pl" class="no-js">
 <head>
@@ -696,23 +998,33 @@ def page_shell(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {author_meta}<script>{BOOT_SCRIPT}</script>
-{math_head}<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{KATEX_URL}/katex.min.css">
+<script defer src="{KATEX_URL}/katex.min.js"></script>
+<link rel="stylesheet" href="{root}assets/style.css">
+<link rel="stylesheet" href="{root}assets/skins.css">
+<script defer src="{root}assets/nav.js"></script>
 <script defer src="{root}assets/site.js"></script>
 </head>
-<body data-root="{esc(root)}">
-{topbar(root, bool(toc))}
-{appearance_panel()}<div class="layout">
-{toc_panel(toc)}<main class="page">
+<body data-root="{esc(root)}" data-kind="{kind}" data-page="{esc(current.stem if current else '')}" data-section="{esc(section)}"{body_color}>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<div class="app">
+{sidebar(root, current)}
+<div class="scrim" data-close="sidebar rail"></div>
+<div class="main-col">
+{topbar(root, crumbs)}
+<div class="content-row{' has-rail' if rail else ''}">
+<main class="page" id="main">
 {main}
 </main>
+{rail}</div>
 </div>
+</div>
+{appearance_panel()}{palette_dialog()}<noscript><p class="noscript">Menu, wyszukiwarka i wzory wymagają JavaScriptu. Spis stron jest na stronie <a href="{root}wszystkie.html">Wszystkie strony</a>.</p></noscript>
 </body>
 </html>
 """
-
-
-def page_header(title_html: str, *, tabs: str = "", tagline: str = "") -> str:
-    return f'<header class="page-header" id="top">\n{title_html}\n{tabs}{tagline}</header>\n'
 
 
 def page_tabs(page: Page, active: str) -> str:
@@ -722,30 +1034,53 @@ def page_tabs(page: Page, active: str) -> str:
     else:
         left = f'<a class="tab" href="../{page.url}">Strona</a>'
         right = '<a class="tab" aria-current="page" href="#top">Historia</a>'
-    return f'<div class="tabs"><nav aria-label="Widok">{left}</nav><nav>{right}</nav></div>\n'
+    return f'<nav class="view-tabs" aria-label="Widok">{left}{right}</nav>\n'
 
 
-def tagline(page: Page, prefix: str = "") -> str:
-    parts = [f"Z serwisu {esc(SITE_TITLE)}"]
+def byline(page: Page, root: str = "") -> str:
+    """Wiersz pod tytułem: dział, data ostatniej zmiany, czas czytania. W wariancie „Biuro” wygląda
+    jak pola formularza (etykiety z data-k), w pozostałych jak zwykła linia z metadanymi."""
+    items = []
     if page.section:
-        parts.append(
-            f'dział <a href="{prefix}wszystkie.html#{section_id(page.section)}">'
-            f"{esc(section_name(page.section))}</a>"
+        items.append(
+            f'<span class="by-item by-section" data-k="Dział" data-c="{section_index(page.section) % SECTION_COLORS}">'
+            f'<a href="{section_url(page.section, root)}">{esc(section_name(page.section))}</a></span>'
         )
-    return '<p class="tagline">' + " · ".join(parts) + "</p>\n"
+    if page.history:
+        items.append(
+            f'<span class="by-item" data-k="Zmieniono"><time datetime="{page.history.last}">{page.history.last}</time></span>'
+        )
+    if page.words:
+        minutes = max(1, round(page.words / 160))
+        items.append(f'<span class="by-item" data-k="Czytanie">{minutes} min</span>')
+    return f'<p class="byline">{"".join(items)}</p>\n' if items else ""
 
 
-def link_list(heading: str, pages: list[Page]) -> str:
-    if not pages:
+def page_header(title_html: str, *, tabs: str = "", meta: str = "", lead: str = "") -> str:
+    return f'<header class="page-header" id="top">\n{title_html}\n{meta}{tabs}{lead}</header>\n'
+
+
+def pager(page: Page, group: list[Page]) -> str:
+    i = next((k for k, p in enumerate(group) if p is page), -1)
+    if i < 0 or len(group) < 2:
         return ""
-    items = "\n".join(
-        f'<li><a class="wikilink" href="{p.url}">{esc(p.title)}</a></li>'
-        for p in sorted(pages, key=lambda p: pl_sort_key(p.title))
-    )
-    # Domyślnie zwinięte: linki wstecz i w przód mają być pod ręką, ale nie na wierzchu.
+    prev_p = group[i - 1] if i > 0 else None
+    next_p = group[i + 1] if i + 1 < len(group) else None
+    if not prev_p and not next_p:
+        return ""
+
+    def card(p: Page | None, rel: str, label: str, arrow: str) -> str:
+        if p is None:
+            return '<span class="pager-empty"></span>'
+        return (
+            f'<a class="pager-{rel}" rel="{rel}" href="{p.url}">'
+            f'<span class="pager-k">{arrow if rel == "prev" else ""}{label}{arrow if rel == "next" else ""}</span>'
+            f'<span class="pager-t">{esc(p.title)}</span></a>'
+        )
+
     return (
-        f'<details class="connections"><summary>{heading} ({len(pages)})</summary>\n'
-        f"<ul>\n{items}\n</ul></details>\n"
+        f'<nav class="pager" aria-label="Sąsiednie strony w dziale {esc(section_name(page.section))}">'
+        f'{card(prev_p, "prev", "Poprzednia", icon("prev"))}{card(next_p, "next", "Następna", icon("next"))}</nav>\n'
     )
 
 
@@ -779,21 +1114,27 @@ def render_page(page: Page, backlinks: list[Page], outgoing: list[Page]) -> str:
     else:
         title_html = f"<h1>{esc(page.title)}</h1>"
         body = page.html
+    group = next((g for s, g in SITE_GROUPS if s == page.section), [])
     main = "".join(
         [
-            page_header(title_html, tabs=page_tabs(page, "page"), tagline=tagline(page)),
+            page_header(title_html, meta=byline(page), tabs=page_tabs(page, "page")),
             f'<article class="content">\n{body}</article>\n',
+            pager(page, group),
             page_footer(page),
-            link_list("Linkują tutaj", backlinks),
-            link_list("Linkuje do", outgoing),
         ]
     )
+    crumbs = [(SITE_TITLE, "index.html")]
+    if page.section:
+        crumbs.append((section_name(page.section), section_url(page.section)))
+    crumbs.append((page.title, ""))
     return page_shell(
         f"{page.title} – {SITE_TITLE}",
         main,
+        crumbs=crumbs,
+        current=page,
+        rail=rail_panel(build_toc(page.tokens), backlinks, outgoing, "", graph=True),
         author=", ".join(page.history.authors) if page.history else "",
-        with_math='class="math ' in page.html,
-        toc=build_toc(page.tokens),
+        kind="note",
     )
 
 
@@ -806,67 +1147,104 @@ def render_history(page: Page) -> str:
     )
     header = page_header(
         f"<h1>Historia: {esc(page.title)}</h1>",
+        meta=byline(page, "../"),
         tabs=page_tabs(page, "history"),
-        tagline=tagline(page, "../"),
     )
     main = f"""{header}<article class="content">
-<table class="data-table">
+<div class="table-wrap"><table class="data-table">
 <thead><tr><th>Data</th><th>Autor</th><th>Opis</th><th>Commit</th></tr></thead>
 <tbody>
 {rows}
 </tbody>
-</table>
+</table></div>
 </article>"""
-    return page_shell(f"Historia: {page.title} – {SITE_TITLE}", main, root="../")
+    crumbs = [(SITE_TITLE, "../index.html")]
+    if page.section:
+        crumbs.append((section_name(page.section), section_url(page.section, "../")))
+    crumbs += [(page.title, f"../{page.url}"), ("Historia", "")]
+    return page_shell(f"Historia: {page.title} – {SITE_TITLE}", main, root="../", crumbs=crumbs, current=page, kind="history")
 
 
-def simple_page(title: str, h1: str, content: str, tagline_text: str = "") -> str:
-    tag = f'<p class="tagline">{tagline_text}</p>\n' if tagline_text else ""
-    main = f'{page_header(f"<h1>{esc(h1)}</h1>", tagline=tag)}<article class="content">\n{content}</article>'
-    return page_shell(title, main)
+def simple_page(title: str, h1: str, content: str, lead: str = "", kind: str = "list") -> str:
+    lead_html = f'<p class="lead">{lead}</p>\n' if lead else ""
+    main = f'{page_header(f"<h1>{esc(h1)}</h1>", lead=lead_html)}<article class="content">\n{content}</article>'
+    return page_shell(title, main, crumbs=[(SITE_TITLE, "index.html"), (h1, "")], kind=kind)
+
+
+def page_card_list(pages: list[Page], root: str = "") -> str:
+    return "\n".join(
+        f'<li><a class="wikilink" href="{root}{p.url}">{esc(p.title)}</a></li>' for p in pages
+    )
 
 
 def render_index(pages: list[Page]) -> str:
-    """Strona główna: wielki tytuł, linia z faktami (liczba stron, autorów, ostatnia zmiana)
-    i po jednym dużym rzędzie na dział."""
+    """Strona główna: tytuł, wyszukiwarka, kafelki działów i ostatnio zmienione strony."""
     histories = [p.history for p in pages if p.history]
     authors = {a for h in histories for a in h.authors}
-    facts = [f"{len(pages)} {plural(len(pages), 'strona', 'strony', 'stron')}"]
+    facts = [plural_pages(len(pages)), f"{len(SITE_GROUPS)} {plural(len(SITE_GROUPS), 'dział', 'działy', 'działów')}"]
     if authors:
         facts.append(f"{len(authors)} {plural(len(authors), 'autor', 'autorzy', 'autorów')}")
     if histories:
         facts.append(f"ostatnia zmiana {max(h.last for h in histories)}")
 
-    rows = []
-    for section, group in group_by_section(pages):
-        items = "\n".join(
-            f'<li><a class="wikilink" href="{p.url}">{esc(p.title)}</a></li>' for p in group
+    cards = []
+    for i, (section, group) in enumerate(SITE_GROUPS):
+        shown = [p for p in group if p.stem != section][:7] or group[:1]  # sama wizytówka, gdy dział nie ma innych stron
+        more = max(0, len([p for p in group if p.stem != section]) - len(shown))
+        more_html = (
+            f'<a class="card-more" href="{section_url(section)}">i {more} więcej</a>'
+            if more
+            else ""
         )
-        rows.append(
-            f'<section class="home-row"><h2><a href="wszystkie.html#{section_id(section)}">'
-            f"{esc(section_name(section))}</a></h2>\n<ul>\n{items}\n</ul></section>\n"
+        cards.append(
+            f'<section class="home-card" data-c="{i % SECTION_COLORS}">'
+            f'<h2><a href="{section_url(section)}"><span class="dot"></span>{esc(section_name(section))}</a>'
+            f'<span class="count">{len(group)}</span></h2>\n'
+            f"<ul>\n{page_card_list(shown)}\n</ul>{more_html}</section>\n"
         )
+
+    recent = sorted((p for p in pages if p.history), key=lambda p: (p.history.last, p.history.commits[0].hash), reverse=True)[:6]  # type: ignore[union-attr]
+    recent_html = ""
+    if recent:
+        rows = "\n".join(
+            f'<li><a class="wikilink" href="{p.url}">{esc(p.title)}</a><time datetime="{p.history.last}">{p.history.last}</time></li>'  # type: ignore[union-attr]
+            for p in recent
+        )
+        recent_html = (
+            f'<section class="home-recent"><h2>Ostatnio zmienione</h2>\n<ul>\n{rows}\n</ul>'
+            f'<a class="card-more" href="ostatnie-zmiany.html">Wszystkie zmiany</a></section>\n'
+        )
+
     main = (
-        f'<header class="page-header home-header" id="top">\n<h1>{esc(SITE_TITLE)}</h1>\n'
-        f'<p class="facts">{" • ".join(facts)}</p>\n</header>\n'
-        f'<article class="content home">\n{"".join(rows)}</article>'
+        f'<header class="page-header home-header" id="top">\n'
+        f'<p class="facts">{" · ".join(facts)}</p>\n'
+        f"<h1>{esc(SITE_TITLE)}</h1>\n"
+        f'<button type="button" class="home-search" data-open="palette">{icon("search")}<span>Szukaj stron i treści</span><kbd>Ctrl K</kbd></button>\n'
+        f"</header>\n"
+        f'<div class="home-grid">\n{"".join(cards)}</div>\n{recent_html}'
     )
-    return page_shell(SITE_TITLE, main)
+    return page_shell(SITE_TITLE, main, crumbs=[(SITE_TITLE, "")], kind="home")
 
 
 def render_all_pages(pages: list[Page]) -> str:
-    groups = group_by_section(pages)
-    jump = " · ".join(f'<a href="#{section_id(s)}">{esc(section_name(s))}</a>' for s, _ in groups)
-    blocks = [f'<p class="section-jump">{jump}</p>\n']
-    for section, group in groups:
-        items = "\n".join(
-            f'<li><a class="wikilink" href="{p.url}">{esc(p.title)}</a></li>' for p in group
-        )
+    blocks = [
+        '<div class="filter"><input type="search" id="page-filter" placeholder="Filtruj listę" '
+        'aria-label="Filtruj listę stron" autocomplete="off"></div>\n'
+    ]
+    for i, (section, group) in enumerate(SITE_GROUPS):
         blocks.append(
-            f'<section id="{section_id(section)}"><h2>{esc(section_name(section))}</h2>\n'
-            f"<ul>\n{items}\n</ul></section>\n"
+            f'<section class="all-sec" id="{section_id(section)}" data-c="{i % SECTION_COLORS}">'
+            f'<h2><span class="dot"></span>{esc(section_name(section))}<span class="count">{len(group)}</span></h2>\n'
+            f"<ul>\n{page_card_list(group)}\n</ul></section>\n"
         )
-    return simple_page(f"Wszystkie strony – {SITE_TITLE}", "Wszystkie strony", "".join(blocks))
+    blocks.append('<p class="empty-note" hidden>Żadna strona nie pasuje do filtra.</p>\n')
+    return simple_page(
+        f"Wszystkie strony – {SITE_TITLE}",
+        "Wszystkie strony",
+        "".join(blocks),
+        lead=plural_pages(len(pages)) + " w " + f"{len(SITE_GROUPS)} {plural(len(SITE_GROUPS), 'dziale', 'działach', 'działach')}.",
+        kind="all",
+    )
 
 
 def render_recent(pages: list[Page]) -> str:
@@ -882,28 +1260,42 @@ def render_recent(pages: list[Page]) -> str:
         f"<td>{esc(p.history.commits[0].subject)}</td></tr>"  # type: ignore[union-attr]
         for p in recent
     )
-    table = f"""<table class="data-table">
+    table = f"""<div class="table-wrap"><table class="data-table">
 <thead><tr><th>Data</th><th>Strona</th><th>Autor</th><th>Opis ostatniej zmiany</th></tr></thead>
 <tbody>
 {rows}
 </tbody>
-</table>
+</table></div>
 """
-    return simple_page(f"Ostatnie zmiany – {SITE_TITLE}", "Ostatnie zmiany", table)
+    return simple_page(f"Ostatnie zmiany – {SITE_TITLE}", "Ostatnie zmiany", table, kind="recent")
 
 
-def build_search_index(pages: list[Page]) -> str:
-    entries = [
-        {
-            "t": p.title,
-            "f": fold(p.title),
-            "u": p.url,
-            "s": section_name(p.section) if p.section else "",
-            "x": fold(p.text)[:SEARCH_TEXT_LIMIT],
-        }
-        for p in sorted(pages, key=lambda p: pl_sort_key(p.title))
+def build_nav_data(pages: list[Page], links: dict[str, set[str]]) -> tuple[str, str]:
+    """Dane dla przeglądarki: nav.js (tytuły, działy, pierwsze zdania, linki; mały, ładowany zawsze)
+    i search.js (pełny tekst; ładowany dopiero przy pierwszym szukaniu). Oba jako zwykłe skrypty,
+    a nie JSON pobierany przez fetch, żeby serwis działał też otwarty z dysku (file://)."""
+    ordered = [p for _, group in SITE_GROUPS for p in group]
+    position = {p.stem: i for i, p in enumerate(ordered)}
+    sections = [
+        {"k": section, "n": section_name(section), "h": SECTION_HOME.get(section, ""), "c": len(group)}
+        for section, group in SITE_GROUPS
     ]
-    return json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
+    entries = []
+    for p in ordered:
+        entries.append(
+            {
+                "t": p.title,
+                "u": p.url,
+                "s": section_index(p.section),
+                "e": p.excerpt,
+                "o": sorted(position[s] for s in links.get(p.stem, ()) if s in position),
+            }
+        )
+    nav = {"site": SITE_TITLE, "sections": sections, "pages": entries}
+    nav_js = "window.WIKI=" + json.dumps(nav, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    text = [p.text[:SEARCH_TEXT_LIMIT] for p in ordered]
+    search_js = "window.WIKI_TEXT=" + json.dumps(text, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    return nav_js, search_js
 
 
 # --------------------------------------------------------------------------- #
@@ -957,16 +1349,21 @@ def build(out: Path) -> None:
         ensure_footnotes_heading(page.tokens)
         page.title = extract_title(page.tokens) or page.stem
         page.text = page_text(page.tokens)
+        page.words = len(page.text.split())
         page.history = read_history(git, page.rel)
         if page.history is None:
             warn(f"{page.rel}: brak historii w gicie (plik nie jest jeszcze zacommitowany)")
 
     SECTION_FROM_PAGES.clear()
     SECTION_FROM_PAGES.update({p.section: p.title for p in pages if p.section and p.stem == p.section})
+    SECTION_HOME.clear()
+    SECTION_HOME.update({p.section: p.url for p in pages if p.section and p.stem == p.section})
+    SITE_GROUPS[:] = group_by_section(pages)
 
     # Faza 2: render HTML i zbieranie linków.
     for page in pages:
-        page.html = md.renderer.render(page.tokens, md.options, page.env)
+        page.html = inline_page_numbers(md.renderer.render(page.tokens, md.options, page.env))
+        page.excerpt = build_excerpt(md, page, index)
         for name in sorted(page.env["missing"]):
             warn(f"{page.rel}: link do nieistniejącej strony [[{name}]]")
         for ref in sorted(set(re.findall(r"\[\^[^\]\s]+\]", page.html))):
@@ -992,7 +1389,9 @@ def build(out: Path) -> None:
     files["ostatnie-zmiany.html"] = render_recent(pages)
     for name in ASSET_FILES:
         files[f"assets/{name}"] = (ASSETS_SRC / name).read_bytes()
-    files["assets/search.json"] = build_search_index(pages)
+    files["assets/nav.js"], files["assets/search.js"] = build_nav_data(
+        pages, {p.stem: set(p.env["links"]) for p in pages}
+    )
 
     write_site(out, files)
     print(f"Wygenerowano {len(pages)} stron w {out}")

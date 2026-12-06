@@ -1,0 +1,111 @@
+/* Trzy warianty wyglądu. Układ, kolory i odstępy są wspólne (czysty biały papier albo grafit, jeden
+   kolor akcentu, zero ozdobników); warianty różnią się wyłącznie krojem pisma i jego proporcjami.
+   Wariant wybiera się w okienku „Wygląd”; bez JavaScriptu obowiązuje „Szeryfowy”.
+
+   szeryf    Source Serif 4: szeryfowy tekst i nagłówki, jak dobra książka matematyczna.
+   grotesk   Inter: jeden bezszeryfowy krój do wszystkiego, jak dokumentacja.
+   plex      IBM Plex Sans i Mono: techniczny, trochę „inżynierski”.  */
+
+/* ---------- wspólna paleta ---------- */
+
+:root {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow: 0 10px 28px rgba(20, 22, 28, 0.14);
+  --shadow-sm: none;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f5f7;
+  --fg: #17181c;
+  --muted: #5b5e67;
+  --faint: #8b8e97;
+  --line: #d8dae0;
+  --line-soft: #ebecf0;
+  --missing: #c4261d;
+  --sidebar-bg: #fafafb;
+  --sidebar-fg: var(--fg);
+  --sidebar-muted: var(--muted);
+  --sidebar-line: var(--line-soft);
+  --sidebar-field: #ffffff;
+  --sidebar-hover: color-mix(in srgb, var(--fg) 5%, transparent);
+  --sidebar-active-bg: color-mix(in srgb, var(--accent) 11%, transparent);
+  --sidebar-active-fg: var(--accent);
+  --link: var(--accent);
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --sec-0: var(--accent); --sec-1: var(--accent); --sec-2: var(--accent); --sec-3: var(--accent);
+  --sec-4: var(--accent); --sec-5: var(--accent); --sec-6: var(--accent); --sec-7: var(--accent);
+  --co-def: var(--co-acc); --co-thm: var(--co-acc); --co-proof: 146, 149, 156; --co-note: 146, 149, 156; --co-ex: 146, 149, 156;
+}
+:root[data-mode="dark"] {
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --bg: #141518; --surface: #191a1e; --surface-2: #202125;
+  --fg: #e8e8ea; --muted: #9c9ea7; --faint: #70727b;
+  --line: #2f3137; --line-soft: #25272c;
+  --missing: #ff7b72;
+  --sidebar-bg: #101113;
+  --sidebar-field: #17181b;
+}
+
+/* ---------- Szeryfowy (domyślny) ---------- */
+
+:root,
+html[data-skin="szeryf"] {
+  --font-body: "Source Serif 4", "Iowan Old Style", "Charter", "Georgia", serif;
+  --font-head: "Source Serif 4", "Iowan Old Style", "Charter", "Georgia", serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-base: 1.15rem;
+  --lh: 1.62;
+  --h-w: 620;
+  --h1-w: 600;
+  --h-track: -0.01em;
+  --accent: #1f6f54;
+  --co-acc: 31, 111, 84;
+}
+html[data-skin="szeryf"][data-mode="dark"] { --accent: #6fcf9f; --co-acc: 111, 207, 159; }
+html[data-skin="szeryf"] .content { font-variation-settings: "opsz" 18; }
+html[data-skin="szeryf"] .page-header h1 { font-variation-settings: "opsz" 60; }
+html[data-skin="szeryf"] .content h2 { font-variation-settings: "opsz" 36; }
+html[data-skin="szeryf"] .content h3 { font-style: italic; font-weight: 600; }
+
+/* ---------- Grotesk ---------- */
+
+html[data-skin="grotesk"] {
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fs-base: 1.0625rem;
+  --lh: 1.68;
+  --h-w: 650;
+  --h1-w: 700;
+  --h-track: -0.022em;
+  --accent: #2457d6;
+  --co-acc: 36, 87, 214;
+}
+html[data-skin="grotesk"][data-mode="dark"] { --accent: #8fb0ff; --co-acc: 143, 176, 255; }
+html[data-skin="grotesk"] .content { font-feature-settings: "cv11", "ss03"; }
+html[data-skin="grotesk"] .content h2 { font-size: 1.4em; }
+html[data-skin="grotesk"] .page-header h1 { letter-spacing: -0.03em; }
+
+/* ---------- Plex ---------- */
+
+html[data-skin="plex"] {
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-ui: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-base: 1.0625rem;
+  --lh: 1.65;
+  --h-w: 600;
+  --h1-w: 600;
+  --h-track: -0.01em;
+  --radius: 2px;
+  --radius-sm: 2px;
+  --accent: #6340c9;
+  --co-acc: 99, 64, 201;
+}
+html[data-skin="plex"][data-mode="dark"] { --accent: #b9a2ff; --co-acc: 185, 162, 255; }
+html[data-skin="plex"] .content h2 { border-top-color: var(--line); }
+html[data-skin="plex"] .byline, html[data-skin="plex"] .crumbs { font-family: var(--font-mono); font-size: 0.78rem; }
+html[data-skin="plex"] .tree-sec summary { font-weight: 600; }
