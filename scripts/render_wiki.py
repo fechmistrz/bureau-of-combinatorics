@@ -577,8 +577,17 @@ BOOT_SCRIPT = (
 H1_RE = re.compile(r"<h1\b[^>]*>.*?</h1>\s*", re.S)
 
 
+# Nazwy działów wzięte z tytułów stron-zbiorczych: notatka o nazwie takiej jak katalog
+# (np. liczby-szczegolne/liczby-szczegolne.md) nadaje nazwę całemu działowi, z polskimi znakami.
+SECTION_FROM_PAGES: dict[str, str] = {}
+
+
 def section_name(section: str) -> str:
-    return SECTION_TITLES.get(section, section.replace("-", " ").capitalize())
+    return (
+        SECTION_TITLES.get(section)
+        or SECTION_FROM_PAGES.get(section)
+        or section.replace("-", " ").capitalize()
+    )
 
 
 def section_id(section: str) -> str:
@@ -937,6 +946,9 @@ def build(out: Path) -> None:
         page.history = read_history(git, page.rel)
         if page.history is None:
             warn(f"{page.rel}: brak historii w gicie (plik nie jest jeszcze zacommitowany)")
+
+    SECTION_FROM_PAGES.clear()
+    SECTION_FROM_PAGES.update({p.section: p.title for p in pages if p.section and p.stem == p.section})
 
     # Faza 2: render HTML i zbieranie linków.
     for page in pages:
