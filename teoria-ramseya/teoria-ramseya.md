@@ -52,3 +52,5 @@ Zadanie to jest też u Neugebauera (s. 181).
 - Lemat Königa w spójnym, lokalnie skończonym grafie nieskończonym.
 
 %% TODO (źródła): brakuje notatki w zrodla/ i wpisu w bibliografia.bib dla książki Neugebauera (strony 177–181; w LaTeXu nie było klucza), więc w tekście jest tylko „Neugebauer, s. …”. %%
+
+%% TODO: https://en.wikipedia.org/wiki/Ramsey_theory %%
