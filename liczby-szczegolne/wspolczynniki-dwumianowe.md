@@ -152,6 +152,7 @@ x^n = \sum_{k=0}^n \begin{bmatrix}n\\k\end{bmatrix}_{q} \cdot g_k(x),
 $$
 a liczby stojące przed $g_k$ nazywa się współczynnikami Gaussa.
 Po co się nimi zajmować? Pozwalają wyrazić funkcję tworzącą [[partycje|partycji]].
+Więcej wzorów, także o $q$-liczbach Stirlinga i Laha, jest w notatce [[q-analogi]].
 
 %% W LaTeXu było g_n(x) = prod (x - q^{k-1}); poprawione na q^k i sprawdzone numerycznie. %%
 %% Wszystkie tożsamości w tej notatce sprawdzone numerycznie. %%

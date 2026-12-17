@@ -28,6 +28,8 @@ Rozwiązanie (od Riordana[^riordan9092]).
 Dla rozróżnialnych kul jest $n! \cdot {r \brace n}$ rozmieszczeń: kule dzieli się na $n$ niepustych grup, co można zrobić na ${r \brace n}$ sposobów ([[liczby-stirlinga|liczby Stirlinga]] drugiego rodzaju), po czym grupy przydziela się pudełkom na $n!$ sposobów.
 Dla nierozróżnialnych kul trzeba policzyć dodatnie rozwiązania równania $x_1 + \ldots + x_n = r$; po podstawieniu $y_i = x_i - 1$ są to nieujemne rozwiązania równania $y_1 + \ldots + y_n = r - n$, których jest ${r-1 \choose n-1}$.
 
+Jeżeli nierozróżnialne są nie tylko kule, ale i pudełka, zliczanie rozmieszczeń sprowadza się do zliczania [[partycje|partycji]].
+
 %% Etykiety w LaTeXu: ewdfvjkdsfmwpecdpsdscsd i ddfvdklmfrjnewdkolifs. Rozwiązania w LaTeXu miały błędne wzory (zamienione role n i r, a w pierwszym zadaniu zły dolny indeks): dla nierozróżnialnych kul stało C(n+r-1, r-1), a poprawnie jest C(n+r-1, n-1) = C(n+r-1, r) (tak jest w luźnej notatce Riordan s. 92 i Chen, Koh s. 46); dla kul rozróżnialnych bez pustych pudełek stało n!·S(n, r), a poprawnie n!·S(r, n) (tak jest w luźnej notatce Riordan s. 91, liczby Stirlinga drugiego rodzaju); dla nierozróżnialnych bez pustych pudełek stało C(n-1, r-1), a poprawnie C(r-1, n-1) (tak jest w luźnej notatce Riordan s. 92). Poprawne wzory sprawdzone zliczaniem dla r ≤ 6, n ≤ 4 (wersje z LaTeXu nie zgadzają się). Uzasadnienia dopisane, a założenie r ≥ n dopisane do drugiego zadania. %%
 
 ## W przygotowaniu

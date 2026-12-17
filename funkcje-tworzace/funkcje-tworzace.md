@@ -27,7 +27,7 @@ Rekurencjami zajmuje się osobna notatka: [[zaleznosc-rekurencyjna|Równania rek
 
 ## W przygotowaniu
 
-- Problem rozmieniania monet (ang. *money changing problem*): Wilf^[ [[wilf1994|Wilf (1994)]], s. 96 ]; „przewodnik” (ang. *conductor*); twierdzenie (I.) Schura: $(a-1)(b-1)$.
+- Problem rozmieniania monet (ang. *money changing problem*): Wilf^[ [[wilf1994|Wilf (1994)]], s. 96 ]; „przewodnik” (ang. *conductor*); twierdzenie (I.) Schura: $(a-1)(b-1)$. Zliczanie sposobów wypłaty zadanej kwoty pokazuje przykład w notatce o [[partycje-z-ograniczeniami#Wybrane składniki|partycjach z ograniczeniami]].
 - Wykładnicze funkcje tworzące i wzór wykładniczy (szkic o „kartach, taliach i rękach” czeka na dokończenie).
 - Funkcje tworzące momenty: Charalambides^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 215–219 ].
 - Wielowymiarowe funkcje tworzące: Charalambides^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 219–223 ].
