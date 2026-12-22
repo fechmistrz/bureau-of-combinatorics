@@ -154,3 +154,65 @@ Pierwsze wielomiany trafień $D_n(t, n-m)$ to:
 %% Dopisane (nie ma ich u Riordana): rachunek S_k = Σ C(j, k) N_j (Riordan powołuje się na wzór (3.5a) z rozdziału 3), uwaga o N_n(0), wyjaśnienie (3a) przez x^j ↦ j!(1 − t)^(n−j), średnia liczba trafień r_1/n z odwołaniem do nieporzadki.md, postać stałego czynnika dla elementów jednakowych, wniosek o permutacjach z k punktami stałymi i rekurencja Eulera dla t = 0. Riordan pisze D_k = Δ^k 0! („displacement numbers” z rozdziału 3); tu d_k, jak w nieporzadki.md, a D_n(t) zostaje dla wielomianu trafień. Odwołania Riordana do rozdziału 3: wzór (3.5) przy momentach silniowych, (3.15) jako sprawdzenie NS_k = C(n, k)(n − k)!, (3.18) dla D_n(t) = (D + t)^n i (3.20) dla rekurencji. %%
 %% Yamamoto to u Riordana pozycja 15 bibliografii rozdziału 7; do uzupełnienia razem z bibliografią rozdziału. %%
 %% Terminologia: rook polynomial – wieżomian; hit polynomial – wielomian trafień; associated rook polynomial – stowarzyszony wieżomian; incomplete rencontres – niepełne nieporządki. Riordan pisze o polach „disjunct”, czyli takich, z których żadne dwa nie leżą w jednym wierszu ani kolumnie. %%
+
+## Własności wieżomianów
+
+### Szachownice rozłączne
+
+Jeśli szachownica $C$ składa się z dwóch rozłącznych części $C_1$ i $C_2$, to znaczy żadne pole $C_1$ nie leży w tym samym wierszu ani w tej samej kolumnie co pole $C_2$, to^[ [[riordan1978|Riordan (1978)]], s. 168 ]
+$$
+R(x, C) = R(x, C_1) \, R(x, C_2), \tag{6}
+$$
+bo wieże na obu częściach stawia się niezależnie.
+Ten wzór był już ukryty w obu przykładach powyżej: szachownica problemu rencontres składa się z $n$ takich rozłącznych pól, a każde z nich ma wieżomian $1 + x$.
+Podstawowe są zatem wieżomiany szachownic spójnych, czyli takich, których nie da się podzielić na dwie rozłączne części.
+
+### Rozkład względem pola
+
+Rozstawienia wież na dowolnej szachownicy $C$ dzielą się na te, w których na wybranym polu stoi wieża, i na pozostałe^[ [[riordan1978|Riordan (1978)]], s. 168–169 ].
+Jeśli wieża stoi na wybranym polu, to w jego wierszu i kolumnie nie ma innych wież, więc pozostałe wieże stoją na szachownicy $C_i$, która powstaje z $C$ przez usunięcie tego wiersza i tej kolumny ($i$ od włączenia pola, ang. *inclusion*).
+W przeciwnym razie usuwa się tylko samo pole i dostaje szachownicę $C_e$ ($e$ od wyłączenia, ang. *exclusion*).
+Stąd $r_k(C) = r_{k-1}(C_i) + r_k(C_e)$, czyli
+$$
+R(x, C) = x R(x, C_i) + R(x, C_e). \tag{7}
+$$
+
+Riordan oznacza wieżomian szachownicy, zamykając ją w nawiasach kwadratowych^[ [[riordan1978|Riordan (1978)]], przykład 3, s. 169 ].
+Rozkład szachownicy trójkątnej względem pola w pierwszym wierszu i pierwszej kolumnie daje szachownicę $C_i$ złożoną z jednego pola i szachownicę $C_e$ złożoną z dwóch pól w jednej kolumnie, więc
+$$
+\begin{bmatrix} \times & \times \\ & \times \end{bmatrix} = \begin{bmatrix} \times \\ \times \end{bmatrix} + x \begin{bmatrix} \times \end{bmatrix} = (1 + 2x) + x(1 + x) = 1 + 3x + x^2.
+$$
+Tak samo
+$$
+\begin{bmatrix} \times & \times & \\ & \times & \times \end{bmatrix} = \begin{bmatrix} \times & \\ \times & \times \end{bmatrix} + x \begin{bmatrix} \times & \times \end{bmatrix} = 1 + 3x + x^2 + x(1 + 2x) = 1 + 4x + 3x^2;
+$$
+pierwsza szachownica po prawej to odbita szachownica trójkątna z poprzedniego rachunku, więc jej wieżomian już znamy.
+
+Przykłady te sugerują dwie rzeczy.
+Po pierwsze, rozkład pozwala wyznaczać wieżomiany rekurencyjnie.
+Po drugie, mając bibliotekę klas znanych wieżomianów, często wystarczy jeden krok rozkładu, by wyznaczyć wieżomian danej szachownicy.
+
+### Rozkład względem kilku pól
+
+Jeśli szachownice powstałe w rozkładzie nie mają znanych wieżomianów, rozkład można powtarzać dowolnie wiele razy, wybierając w każdej z powstałych szachownic dowolne pole, aż dojdzie się do szachownic o znanych wieżomianach^[ [[riordan1978|Riordan (1978)]], s. 169–170 ].
+Można też od razu rozłożyć szachownicę względem kilku ustalonych pól; to tak, jakby w każdej szachownicy pośredniej wybierać te same pola.
+Dla pól o numerach $1, 2, \ldots$ zapisuje się to symbolicznie
+$$
+R = R\big[(e_1 + x i_1)(e_2 + x i_2) \cdots\big]. \tag{8}
+$$
+Wymnożony iloczyn symboli oznacza szachownicę, w której usunięto pola $j$ ze znakiem $e_j$ oraz wiersze i kolumny pól $j$ ze znakiem $i_j$; zmiennej $x$ wieżomianu nie zapisuje się.
+Na przykład $R(e_1 + x i_1) = R(e_1) + x R(i_1)$ to skrócony zapis wzoru (7), a
+$$
+R\big[(e_1 + x i_1)(e_2 + x i_2)\big] = R(e_1 e_2) + x R(e_1 i_2) + x R(e_2 i_1) + x^2 R(i_1 i_2)
+$$
+opisuje podział rozstawień wież na te bez wież na polach 1 i 2, z wieżą tylko na polu 2, z wieżą tylko na polu 1 i z wieżami na obu polach (jeśli pola 1 i 2 leżą w jednym wierszu albo w jednej kolumnie, ostatni składnik jest zerem).
+Rozkład względem $n$ pól ma $2^n$ składników, które wyczerpują wszystkie możliwości.
+
+Jeśli wszystkie pola rozkładu leżą w jednym wierszu albo w jednej kolumnie, nie można włączyć dwóch z nich naraz i wzór (8) upraszcza się do
+$$
+R = R(e_1 e_2 \cdots) + x \big[ R(i_1 e_2 e_3 \cdots) + R(e_1 i_2 e_3 \cdots) + R(e_1 e_2 i_3 \cdots) + \ldots \big]. \tag{8a}
+$$
+W nawiasie kwadratowym jest tyle składników, ile pól rozkładu, i każdy zawiera dokładnie jeden symbol włączenia.
+
+%% Sprawdzone numerycznie: (6) na 40 losowych parach rozłącznych szachownic 3 × 3; (7) na 80 losowych szachownicach 4 × 5 z losowym polem; (8) dla 2–4 losowych pól na 60 szachownicach 4 × 4 (składniki z polami, których nie da się włączyć razem, są zerami); (8a) dla całego wiersza na 40 szachownicach 4 × 5; wszystkie wartości z przykładu 3. Błędów nie znaleziono. %%
+%% Dopisane (nie ma ich u Riordana): uzasadnienie (6), uwaga o zerowym składniku R(i_1 i_2), wieżomiany C_i i C_e w pierwszym rachunku przykładu 3 oraz spostrzeżenie, że w drugim rachunku szachownica C_e to odbita szachownica trójkątna. Riordan nazywa zapis (8) symbolicznym „jak wzór (3.1a)” z rozdziału 3 i nie definiuje szachownicy spójnej; tu: takiej, której nie da się podzielić na dwie rozłączne części. %%

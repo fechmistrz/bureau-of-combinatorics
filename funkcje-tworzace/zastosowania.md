@@ -8,7 +8,7 @@ Wilf s. 114: permutacja ma średnio jeden punkt stały.
 
 Liczby Stirlinga II rodzaju: Wilf, s. 115.
 
-Wieże na szachownicy: Wilf, s. 116
+Wieże na szachownicy: Wilf, s. 116 (zob. też [[wiezomiany|wieżomiany]])
 
 # snake oil method
 Wilf, s. 119. suma (k nad n-k) na s. 120. Następna na s. 122.
