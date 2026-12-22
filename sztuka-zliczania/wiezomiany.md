@@ -416,3 +416,81 @@ $$
 %% Sprawdzone numerycznie: (10) zliczaniem dla m, n ≤ 4 i symetria R_(m,n) = R_(n,m); (9), (9a), R_(2,n), R_(3,n) dla m, n ≤ 7; definicja (wzór Rodriguesa) i jawna postać wielomianów Laguerre'a oraz (11) dla n ≤ 6 i −n ≤ α ≤ 4; (12) dla n ≤ 6; (13) na 40 losowych szachownicach z n ≤ 6; przykład 4 dla n ≤ 8 (z obu rachunkami); 5(a), 5(b) (z n! = Σ C(n, k) d_k) i 5(c) (obie zależności, rekurencja dla D_(n,m) dla n ≤ 10, wzór na D_n(t) i D'_n(t) = n D_(n−1)(t)); (14)–(17) dla małych n, m, k; (18) i (19) przez rozwinięcie w szereg. Błędów nie znaleziono. %%
 %% Dopisane (nie ma ich u Riordana): uwaga o symetrii R_(m,n) = R_(n,m) i o tym, że założenie m ≤ n dotyczy tylko postaci ostatniego wyrazu; uzasadnienie (12) „widać od razu”; różnowartościowość podstawienia jako uzasadnienie „równoważności” w (13) i odczytanie (13) jako r_k (n − k)! = Σ C(j, k) A_(n,j); porównanie współczynników przy R_(n,m) uzasadnione różnymi stopniami; „bo pozostałe składniki się redukują” w dowodzie indukcyjnym; uzasadnienie D'_n(t) = n D_(n−1)(t). U Riordana „dla całkowitych α”; tu α ≥ −n, żeby prostokąt n × (n + α) istniał (sprawdzone też dla ujemnych α). %%
 %% Oznaczenia: Riordan pisze (n)_k na potęgę ubywającą; tu n^(k) z podkreśleniem, jak w potegi-kroczace.md. Riordan pisze D_k zamiast d_k i L_n^α zamiast L_n^(α). We wzorze (16) Riordan ma R_(m−1,n−1); operatory E_m i E_n działają na wskaźnik o danej nazwie niezależnie od jego miejsca, a R_(m,n) = R_(n,m), więc to to samo co R_(n−1,m−1). Odwołania do rozdziału 3: rekurencja Eulera to wzór (3.24), a D'_n(t) = n D_(n−1)(t) to wzór (3.19); Riordan zaznacza, że zgodność z wynikiem zadania 3.6 wymaga tej równości. %%
+
+## Dopełnienia
+
+**Dopełnieniem** szachownicy w większej szachownicy, która ją zawiera, nazywa się szachownicę złożoną ze wszystkich pól, które do danej nie należą^[ [[riordan1978|Riordan (1978)]], s. 178 ].
+Na przykład te dwie szachownice dopełniają się w kwadracie o boku $3$:
+
+```
+×                ×  ×
+   ×          ×     ×
+      ×       ×  ×
+```
+
+Niech $Q(x)$ i $R(x)$ będą wieżomianami szachownic, które dopełniają się w prostokącie $m \times n$.
+Wtedy^[ [[riordan1978|Riordan (1978)]], s. 179 ]
+$$
+Q(x) = \sum_k r_k (-x)^k R_{m-k,n-k}(x) = R(-xf) \, R_{m,n}(x), \qquad f^k R_{m,n}(x) = R_{m-k,n-k}(x). \tag{22}
+$$
+Wzór (22) wynika wprost z [[zasada-wlaczen-i-wylaczen|zasady włączeń i wyłączeń]] zastosowanej do wielomianów zamiast do liczb.
+Rozstawienia wież na dopełnieniu to te rozstawienia wież na całym prostokącie (o wieżomianie $R_{m,n}(x)$), w których żadna wieża nie stoi na polu szachownicy o wieżomianie $R(x)$.
+Rozstawieniom z wieżami na $k$ ustalonych, wzajemnie się nieatakujących polach tej szachownicy (i być może na innych polach prostokąta) odpowiada wieżomian $x^k R_{m-k,n-k}(x)$, a takich zbiorów pól jest $r_k$; stąd ogólny wyraz wzoru (22).
+
+Szachownica złożona z przekątnej kwadratu o boku $3$ (po lewej powyżej) ma wieżomian $(1+x)^3$^[ [[riordan1978|Riordan (1978)]], przykład 8, s. 179 ].
+Jeśli $S_n(x) = R_{n,n}(x)$ oznacza wieżomian kwadratu o boku $n$, to wieżomian jej dopełnienia wynosi
+$$
+\begin{aligned}
+Q(x) &= S_3(x) - 3x S_2(x) + 3x^2 S_1(x) - x^3 S_0(x) \\
+&= 1 + 9x + 18x^2 + 6x^3 - 3x(1 + 4x + 2x^2) + 3x^2(1 + x) - x^3 \\
+&= 1 + 6x + 9x^2 + 2x^3.
+\end{aligned}
+$$
+Dopełnienie to jest, z dokładnością do przestawienia kolumn, szachownicą [[permutacje-z-ograniczeniami#Problem ménage|zredukowanego problemu ménage]] dla $n = 3$.
+Odwrotnie,
+$$
+R(x) = (1+x)^3 = S_3 - 6x S_2 + 9x^2 S_1 - 2x^3.
+$$
+
+Dopełnienie wygodnie jest czasem wyznaczać etapami albo rekurencyjnie.
+Jeśli
+$$
+R(x) = R_0(x) + x R_1(x) + \ldots + x^j R_j(x) + \ldots,
+$$
+to dopełnieniem w prostokącie $m \times n$ jest
+$$
+Q(x) = Q_0(x) - x Q_1(x) + \ldots + (-x)^j Q_j(x) + \ldots, \tag{23}
+$$
+gdzie $Q_j(x)$ to dopełnienie $R_j(x)$ w prostokącie $(m-j) \times (n-j)$.
+Na przykład [[#Rozkład względem pola|rozkład względem pola]] $R(x, C) = R(x, C_e) + x R(x, C_i)$ daje $Q = Q_e - x Q_i$, gdzie $Q_e$ to wieżomian dopełnienia $C_e$ w prostokącie $m \times n$, a $Q_i$ wieżomian dopełnienia $C_i$ w prostokącie $(m-1) \times (n-1)$ bez wiersza i kolumny wybranego pola.
+
+### Wielomiany trafień dopełnień
+
+Niech $R(x)$ i $Q(x)$ będą wieżomianami szachownic, które dopełniają się w kwadracie o boku $n$, a
+$$
+N_n(t) = \sum_j N_{n,j} t^j, \qquad M_n(t) = \sum_j M_{n,j} t^j
+$$
+odpowiadającymi im wielomianami trafień dla $n$ elementów^[ [[riordan1978|Riordan (1978)]], s. 179–180 ].
+Wtedy $N_{n,j} = M_{n,n-j}$, bo jeśli $j$ elementów stoi na pozycjach zakazanych przez jedną szachownicę, to pozostałe $n-j$ stoją na pozycjach zakazanych przez drugą.
+W języku wielomianów
+$$
+N_n(t) = t^n M_n(t^{-1}), \qquad M_n(t) = t^n N_n(t^{-1}). \tag{24}
+$$
+Dla szachownic z poprzedniego przykładu $N_3(t) = D_3(t) = 2 + 3t + t^3$ i $M_3(t) = 1 + 3t^2 + 2t^3$.
+
+Ze wzoru (3) pierwsza z równości (24) przybiera postać
+$$
+R\big((t-1)E^{-1}\big) \, n! = t^n Q\big((t^{-1} - 1)E^{-1}\big) \, n!,
+$$
+czyli, po podstawieniu $x = t - 1$,
+$$
+R(xE^{-1}) \, n! = (1+x)^n \, Q\big({-x}E^{-1}(1+x)^{-1}\big) \, n!. \tag{25}
+$$
+To **twierdzenie 2** Riordana: jeśli $R(x)$ i $Q(x)$ są wieżomianami szachownic, które dopełniają się w kwadracie o boku $n$, to zachodzi (25), czyli
+$$
+\sum_k r_k x^k (n-k)! = \sum_k q_k (-x)^k (1+x)^{n-k} (n-k)!.
+$$
+Dla $x = -1$ po prawej stronie zostaje tylko składnik $k = n$, więc $\sum_k (-1)^k r_k (n-k)! = q_n$: permutacje, które omijają wszystkie pola jednej szachownicy, to rozstawienia $n$ wież na jej dopełnieniu.
+
+%% Sprawdzone numerycznie: (22) na 60 losowych szachownicach w prostokątach do 4 × 5; przykład 8 (oba rachunki, N_3 i M_3); (23) na 60 losowych szachownicach, zarówno dla rozkładu względem pola, jak i dla dowolnego formalnego podziału R(x) na składniki x^j R_j(x); (24), (25) i wniosek dla x = −1 na 40 losowych szachownicach w kwadratach do 5 × 5. Błędów nie znaleziono. %%
+%% Dopisane (nie ma ich u Riordana): opis dowodu (22) w terminach rozstawień wież (Riordan opisuje go w języku N(a'b'c'…) z twierdzenia 3.1), uwaga „z dokładnością do przestawienia kolumn” (dopełnienie przekątnej nie jest dosłownie planszą ménage z permutacje-z-ograniczeniami.md, tylko staje się nią po przestawieniu kolumn; wieżomiany są równe), przykład (23) dla rozkładu względem pola i wniosek z twierdzenia 2 dla x = −1. Terminologia: complement – dopełnienie. %%
