@@ -179,7 +179,7 @@ f_2(a, j) = {} & 8(a-2) \big[ j^{\underline{3}} - 3a j^{\underline{2}} + 3a^2 j 
 & + 3(a-1) \big[ j^{\underline{4}} - 4a j^{\underline{3}} + 6a^2 j^{\underline{2}} - 4a^3 j + a^4 \big].
 \end{aligned}
 $$
-Riordan zaznacza, że to ulepszenie wzoru Cattanea, rozwiniętego w potęgach $n^{-1}$.
+Riordan zaznacza, że to ulepszenie wzoru Cattanea, rozwiniętego w potęgach $n^{-1}$^[ P. Cattaneo, *Sul problema delle concordanze*, Inst. Veneto Sci. Lett. Arti, parte II, Cl. Sci. Mat. Nat., 101 (1942), s. 89–104; za [[riordan1978|Riordan (1978)]], s. 178 i bibliografia rozdziału 7, poz. 2 ].
 
 ### Jak dobre jest to przybliżenie
 
@@ -198,3 +198,4 @@ Przy dopasowywaniu według koloru ($a = 13$, $s = 4$) przybliżenie zawodzi: kol
 %% Sprawdzone numerycznie: (21), nB_1 i 2n(n − 1)B_2 na 40 losowych składach dwóch talii (B_k liczone z dokładnego rozkładu z twierdzenia 1); w przykładzie 7 wzór z wielomianami Bella dla a, s ≤ 4 oraz B_1 i B_2; pierwsze trzy składniki Y_k dla k ≤ 10; oba rozwinięcia k! n^(k) B_k i A_k2 dla 2 ≤ a ≤ 6, 3 ≤ k ≤ 8 (reszta jest stopnia co najwyżej k − 3 względem n); przybliżenie p_j dla składów (a^s) z a = 2, 3, 4 i n do 320: przy podwajaniu n błąd samego rozkładu Poissona maleje około 2 razy, z pierwszą poprawką około 4 razy, z drugą około 8 razy, czyli jak O(1/n), O(1/n²) i O(1/n³). %%
 %% Błąd w książce: w rozwinięciu względem (n)_(k,a) na s. 178 przy C(k, 3) stoi a^(k−1)(a − 1)²(a − 2)²; poprawnie a^(k−2)(a − 1)²(a − 2)² (wersja z a^(k−1) zostawia resztę stopnia k − 2; A_k2, które Riordan z tego wyprowadza, jest już poprawne). Do sprawdzenia w egzemplarzu, bo odczytane ze skanu. %%
 %% Dopisane (nie ma ich u Riordana): uzasadnienie wzoru z wielomianami Bella przez [1 + g(x)]^s; tabela dla zwykłej talii i uwaga o dopasowywaniu według koloru (według koloru: p_0 dokładnie 3,79·10^(−7), Poisson 2,26·10^(−6), z pierwszą poprawką −1,20·10^(−6), z drugą 9,09·10^(−7)). Oznaczenia: Riordan pisze (n)_k na potęgę ubywającą, tu n^(k) z podkreśleniem; (n)_(k,a) zostawione jak u Riordana. Cattaneo to u Riordana pozycja 2 bibliografii rozdziału 7; odwołania do rozdziału 2: zadania 2.22 i 2.23 oraz wzór (2.32). %%
+%% Odsyłacz do Cattanea podany za bibliografią rozdziału 7 u Riordana, nie sprawdzony w oryginale. %%

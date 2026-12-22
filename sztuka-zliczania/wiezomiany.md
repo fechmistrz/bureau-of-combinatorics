@@ -3,6 +3,7 @@
 **Problem wież** (ang. *problem of the rooks*) polega na zliczeniu sposobów rozstawienia $k$ nieatakujących się wież na danej szachownicy, czyli takich, w których żadne dwie wieże nie stoją w tym samym wierszu ani w tej samej kolumnie^[ [[riordan1978|Riordan (1978)]], s. 164–165 ].
 Szachownicą jest tu dowolny układ pól ułożonych w wiersze i kolumny, jak plansze w notatce o [[permutacje-z-ograniczeniami|permutacjach z ograniczeniami pozycji]].
 Każdy problem permutacji z ograniczeniami pozycji sprowadza się do problemu wież na szachownicy złożonej z pól zakazanych, czyli tych z krzyżykami.
+Teorię wieżomianów zapoczątkowali Irving Kaplansky i John Riordan^[ Irving Kaplansky, John Riordan, *The problem of the rooks and its applications*, Duke Math. J. 13 (1946), s. 259–268; za [[riordan1978|Riordan (1978)]], bibliografia rozdziału 7, poz. 8 ].
 
 ## Wieżomian i wielomian trafień
 
@@ -86,7 +87,7 @@ w której $a_k$ i $b_k$ są liczbami, wynika natychmiast
 $$
 \sum_k a_k (1-t)^k N_{n-k}(t) = \sum_k b_k (1-t)^{k+1} N_{n-k}(t) - (1-t)^{n+1} \sum_k b_k r_{n-k}(0).
 $$
-Zależności tego rodzaju dla liczb $N_{n-k}(0)$ podaje Yamamoto.
+Zależności tego rodzaju dla liczb $N_{n-k}(0)$ podaje Yamamoto^[ K. Yamamoto, *Structure polynomial of Latin rectangles and its application to a combinatorial problem*, Mem. Fac. Sci. Kyusyu Univ., ser. A, 10 (1956), s. 1–13; za [[riordan1978|Riordan (1978)]], s. 167 i bibliografia rozdziału 7, poz. 15 ].
 
 ## Elementy jednakowe
 
@@ -152,7 +153,7 @@ Pierwsze wielomiany trafień $D_n(t, n-m)$ to:
 
 %% Sprawdzone numerycznie: wzory (1), (2a), (3a), r_k = C(n, k)·(m)_k oraz (4) i (5) dla wszystkich k na 60 losowych szachownicach z n ≤ 6; Δ^k 0! = d_k dla k ≤ 8; D_n(t) = Σ C(n, k) d_(n−k) t^k i rekurencja D_n(t) = n D_(n−1)(t) + (t − 1)^n dla n ≤ 7; w przykładzie 2 wszystkie postacie D_n(t, n − m), obie rekurencje i tabela dla n ≤ 6; stały czynnik dla elementów jednakowych na przykładzie z krotnościami 2, 3, 1 (czynnik 2!·3!·1! = 12). Błędów nie znaleziono. %%
 %% Dopisane (nie ma ich u Riordana): rachunek S_k = Σ C(j, k) N_j (Riordan powołuje się na wzór (3.5a) z rozdziału 3), uwaga o N_n(0), wyjaśnienie (3a) przez x^j ↦ j!(1 − t)^(n−j), średnia liczba trafień r_1/n z odwołaniem do nieporzadki.md, postać stałego czynnika dla elementów jednakowych, wniosek o permutacjach z k punktami stałymi i rekurencja Eulera dla t = 0. Riordan pisze D_k = Δ^k 0! („displacement numbers” z rozdziału 3); tu d_k, jak w nieporzadki.md, a D_n(t) zostaje dla wielomianu trafień. Odwołania Riordana do rozdziału 3: wzór (3.5) przy momentach silniowych, (3.15) jako sprawdzenie NS_k = C(n, k)(n − k)!, (3.18) dla D_n(t) = (D + t)^n i (3.20) dla rekurencji. %%
-%% Yamamoto to u Riordana pozycja 15 bibliografii rozdziału 7; do uzupełnienia razem z bibliografią rozdziału. %%
+%% Odsyłacze do Kaplansky'ego i Riordana (1946) oraz do Yamamoto podane za bibliografią rozdziału 7 u Riordana, nie sprawdzone w oryginałach. %%
 %% Terminologia: rook polynomial – wieżomian; hit polynomial – wielomian trafień; associated rook polynomial – stowarzyszony wieżomian; incomplete rencontres – niepełne nieporządki. Riordan pisze o polach „disjunct”, czyli takich, z których żadne dwa nie leżą w jednym wierszu ani kolumnie. %%
 
 ## Własności wieżomianów

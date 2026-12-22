@@ -6,7 +6,7 @@ Najprostszym przykładem są [[nieporzadki|nieporządki]], czyli rozwiązania pr
 
 ## Problem ménage
 
-**Problem ménage** (fr. *problème des ménages*; nazwę nadał mu [[edouard-lucas|Édouard Lucas]]) pyta, na ile sposobów można posadzić $n$ małżeństw przy okrągłym stole tak, by kobiety i mężczyźni siedzieli na przemian i żadna żona nie siedziała obok swojego męża^[ [[riordan1978|Riordan (1978)]], s. 163 ].
+**Problem ménage** (fr. *problème des ménages*; nazwę nadał mu [[edouard-lucas|Édouard Lucas]]^[ Édouard Lucas, *Théorie des nombres*, Paryż 1891, s. 491–495; za [[riordan1978|Riordan (1978)]], s. 163 i bibliografia rozdziału 7, poz. 11 ]) pyta, na ile sposobów można posadzić $n$ małżeństw przy okrągłym stole tak, by kobiety i mężczyźni siedzieli na przemian i żadna żona nie siedziała obok swojego męża^[ [[riordan1978|Riordan (1978)]], s. 163 ].
 Miejsca przy stole są rozróżnialne, więc inaczej niż w zadaniu o [[permutacje#Okrągły stół|okrągłym stole]] rozsadzeń różniących się obrotem nie utożsamia się.
 
 Żony można posadzić na $2 \cdot n!$ sposobów: wybiera się, czy zajmą miejsca parzyste, czy nieparzyste, a potem ich kolejność.
@@ -76,6 +76,6 @@ Ten problem Riordan także omawia w następnym rozdziale.
 Jeżeli wszystkie karty są różne, nowy stos zaczyna się przy każdym spadku, więc ułożeń talii $n$ kart dających $k$ stosów jest tyle, ile permutacji o $k-1$ spadkach, czyli [[liczby-eulera|liczba Eulera]] $\left\langle {n \atop k-1} \right\rangle$ (przez odwrócenie kolejności permutacji o $k-1$ spadkach jest tyle samo, co permutacji o $k-1$ wzniesieniach).
 
 %% Sprawdzone zliczaniem: liczby rozwiązań zredukowanego problemu ménage dla n ≤ 8 (dla n = 1, 2 jest ich 0); liczba wszystkich rozsadzeń przy 2n rozróżnialnych miejscach równa 2·n! razy liczba rozwiązań problemu zredukowanego dla n = 2, 3, 4 (0, 12, 96); L(2, n) = n!·d_n dla n ≤ 5; problem Newcomba dla różnych kart a liczby Eulera dla n ≤ 7. Wartości liczb ménage, przykład L(2, 4) i związek problemu Newcomba z liczbami Eulera nie pochodzą z sekcji 7.1 Riordana; dopisane. U Riordana „2n!” oznacza 2·n!, nie (2n)!. Riordan pisze D_n („displacement number” z rozdziału 3); tu d_n, jak w nieporzadki.md. W A000179 pierwsze wyrazy to a(0) = 1, a(1) = −1 (konwencja wzoru Toucharda). %%
-%% Przy nazwie problemu ménage Riordan odsyła do pozycji 11 bibliografii rozdziału 7 (Lucas); do uzupełnienia razem z bibliografią rozdziału. Pracy Eulera z 1782 roku Riordan w tym miejscu nie cytuje. %%
+%% Odsyłacz do Lucasa podany za bibliografią rozdziału 7 u Riordana, nie sprawdzony w oryginale. Pracy Eulera z 1782 roku Riordan w tym miejscu nie cytuje. %%
 %% „Różne problemy”: Riordan nie precyzuje, kiedy dwa problemy uważa za takie same. Policzone dla n = 1, 2, 3, 4: klas plansz n × n względem permutacji wierszy i kolumn jest 2, 7, 36, 317, a jeśli dopuścić jeszcze transpozycję, 2, 6, 26, 192; różnych ciągów (r_0, r_1, …, r_n), gdzie r_k to liczba rozstawień k nieatakujących się wież na polach z krzyżykami (czyli różnych wieżomianów), jest 2, 6, 24, 142. %%
 %% Nazwa notatki wzorowana na partycje-z-ograniczeniami.md; spotyka się też „permutacje z zabronionymi pozycjami”. %%
