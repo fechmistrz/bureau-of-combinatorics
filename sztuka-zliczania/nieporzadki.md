@@ -87,7 +87,7 @@ Z liniowości wartości oczekiwanej (zmienne $Y_k$ nie są niezależne, ale to n
 ## W przygotowaniu
 
 - Permutacje bez punktów stałych w ujęciu Charalambidesa^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 169–189 ] (osobno s. 191), funkcja tworząca (s. 199) i wielomiany Goulda (s. 207).
-- Problem ménage (patrz też [[zasada-wlaczen-i-wylaczen|zasada włączeń i wyłączeń]]), problem Oberwolfach i liczby rencontres: Riordan^[ [[riordan1978|Riordan (1978)]], s. 57–62 ].
+- Problem ménage (patrz też [[zasada-wlaczen-i-wylaczen|zasada włączeń i wyłączeń]] i [[permutacje-z-ograniczeniami#Problem ménage|permutacje z ograniczeniami pozycji]]), problem Oberwolfach i liczby rencontres: Riordan^[ [[riordan1978|Riordan (1978)]], s. 57–62 ].
 
 %% Linki z LaTeXa: https://en.wikipedia.org/wiki/M%C3%A9nage_problem, https://en.wikipedia.org/wiki/Oberwolfach_problem, https://en.wikipedia.org/wiki/Rencontres_numbers. W LaTeXu trzy ostatnie hasła stały obok siebie z komentarzem „te trzy obok siebie”. Czerwone zdanie „Permutacje bez punktów stałych – Charalambides, strona 191” z LaTeXa połączone z notatką „permutacje bez punktów stałych: Charalambides, strona 169–189; wft: strona 199; wielomiany Goulda: strona 207”. %%
 %% Komentarze Riordana z LaTeXu (parafraza): praktyczne sformułowania problemu – w oryginalnej postaci Montmorta permutację tworzyło losowanie ponumerowanych kul z urny po wymieszaniu, jak w loterii; późniejsza wersja to listy i koperty dobrane losowo, równoważnie porównywanie dwóch talii po n różnych kart; albo rozsypane przez wiatr lub małe dziecko kartki rękopisu, zebrane w pośpiechu. Na s. 60 Riordana: wyznaczenie liczby D_n przez Eulera. %%
