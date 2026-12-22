@@ -113,6 +113,20 @@ D_n(t) = n D_{n-1}(t) + (t-1)^n.
 $$
 Dla $t = 0$ jest to rekurencja Eulera $d_n = n d_{n-1} + (-1)^n$ z notatki o [[nieporzadki#Rekurencja|nieporządkach]].
 
+Wielomian trafień można też zapisać jako permanent^[ [[riordan1978|Riordan (1978)]], zadanie 3, s. 184 ].
+Permanent macierzy kwadratowej $[a_{ij}]$ stopnia $n$ to suma $\sum a_{1 i_1} a_{2 i_2} \cdots a_{n i_n}$ po wszystkich permutacjach $i_1, i_2, \ldots, i_n$ liczb od $1$ do $n$, czyli wyznacznik bez zmian znaku.
+Jeśli wpisać w macierz $t$ na polach zakazanych i $1$ na pozostałych, to składnik odpowiadający permutacji o $j$ trafieniach wynosi $t^j$, więc permanent jest wielomianem trafień.
+Dla nieporządków $t$ stoi na przekątnej, na przykład
+$$
+D_2(t) = \operatorname{per} \begin{bmatrix} t & 1 \\ 1 & t \end{bmatrix} = 1 + t^2, \qquad
+D_3(t) = \operatorname{per} \begin{bmatrix} t & 1 & 1 \\ 1 & t & 1 \\ 1 & 1 & t \end{bmatrix} = t D_2(t) + 2(1+t) = 2 + 3t + t^3.
+$$
+Rozwinięcie permanentu względem pierwszego wiersza daje rekurencje
+$$
+D_n(t) = t D_{n-1}(t) + (n-1) f_{n-1}(t), \qquad f_{n-1}(t) = D_{n-2}(t) + (n-2) f_{n-2}(t),
+$$
+gdzie $f_k(t)$ to permanent macierzy stopnia $k$, która różni się od macierzy dla $D_k(t)$ tylko jedynką zamiast $t$ w lewym górnym rogu; jest to wielomian trafień $D_k(t, 1)$ z następnego przykładu.
+
 ## Przykład: niepełne nieporządki
 
 Niech teraz ograniczenie z problemu rencontres dotyczy tylko $m$ spośród $n$ elementów, a pozostałe będą dowolne^[ [[riordan1978|Riordan (1978)]], przykład 2, s. 167–168 ].
@@ -150,6 +164,19 @@ Pierwsze wielomiany trafień $D_n(t, n-m)$ to:
 | $n - m = 1$ | $1$ | $1 + t$ | $3 + 2t + t^2$ |
 | $n - m = 2$ | | $2$ | $4 + 2t$ |
 | $n - m = 3$ | | | $6$ |
+
+Różniczkowanie względem $t$ daje^[ [[riordan1978|Riordan (1978)]], zadanie 14, s. 190–191 ]
+$$
+D_n'(t, n-m) = m D_{n-1}(t, n-m),
+$$
+więc poprzednią rekurencję można zapisać jako $D_n(t, n-m) = (n-m) D_{n-1}(t, n-1-m) + D_n'(t, n-m)$.
+Dla $m < n$ zachodzą też rekurencje
+$$
+\begin{aligned}
+D_n(t, n-m) &= n D_{n-1}(t, n-1-m) + (1-t) D_{n-1}'(t, n-1-m) \\
+&= n D_{n-1}(t, n-1-m) + m(1-t) D_{n-2}(t, n-1-m).
+\end{aligned}
+$$
 
 %% Sprawdzone numerycznie: wzory (1), (2a), (3a), r_k = C(n, k)·(m)_k oraz (4) i (5) dla wszystkich k na 60 losowych szachownicach z n ≤ 6; Δ^k 0! = d_k dla k ≤ 8; D_n(t) = Σ C(n, k) d_(n−k) t^k i rekurencja D_n(t) = n D_(n−1)(t) + (t − 1)^n dla n ≤ 7; w przykładzie 2 wszystkie postacie D_n(t, n − m), obie rekurencje i tabela dla n ≤ 6; stały czynnik dla elementów jednakowych na przykładzie z krotnościami 2, 3, 1 (czynnik 2!·3!·1! = 12). Błędów nie znaleziono. %%
 %% Dopisane (nie ma ich u Riordana): rachunek S_k = Σ C(j, k) N_j (Riordan powołuje się na wzór (3.5a) z rozdziału 3), uwaga o N_n(0), wyjaśnienie (3a) przez x^j ↦ j!(1 − t)^(n−j), średnia liczba trafień r_1/n z odwołaniem do nieporzadki.md, postać stałego czynnika dla elementów jednakowych, wniosek o permutacjach z k punktami stałymi i rekurencja Eulera dla t = 0. Riordan pisze D_k = Δ^k 0! („displacement numbers” z rozdziału 3); tu d_k, jak w nieporzadki.md, a D_n(t) zostaje dla wielomianu trafień. Odwołania Riordana do rozdziału 3: wzór (3.5) przy momentach silniowych, (3.15) jako sprawdzenie NS_k = C(n, k)(n − k)!, (3.18) dla D_n(t) = (D + t)^n i (3.20) dla rekurencji. %%
@@ -414,6 +441,21 @@ $$
 \sum_m \sum_n R_{m,n}(x) \frac{t^m u^n}{m! \, n!} = e^{t + u + xtu}. \tag{19}
 $$
 
+### Kwadraty
+
+Wieżomian kwadratu o boku $n$ oznacza się $S_n(x) = R_{n,n}(x)$; pierwsze z nich to^[ [[riordan1978|Riordan (1978)]], zadanie 1, s. 184 ]
+$$
+S_1 = 1 + x, \quad S_2 = 1 + 4x + 2x^2, \quad S_3 = 1 + 9x + 18x^2 + 6x^3, \quad S_4 = 1 + 16x + 72x^2 + 96x^3 + 24x^4.
+$$
+Spełniają one rekurencje
+$$
+S_{n+1}(x) = [1 + (2n+1)x] S_n(x) - n^2 x^2 S_{n-1}(x), \qquad S_n'(x) = n^2 S_{n-1}(x) \quad (n > 0),
+$$
+a ich wykładnicza funkcja tworząca to
+$$
+\sum_n S_n(x) \frac{t^n}{n!} = \frac{1}{1 - xt} \exp \frac{t}{1 - xt}.
+$$
+
 %% Sprawdzone numerycznie: (10) zliczaniem dla m, n ≤ 4 i symetria R_(m,n) = R_(n,m); (9), (9a), R_(2,n), R_(3,n) dla m, n ≤ 7; definicja (wzór Rodriguesa) i jawna postać wielomianów Laguerre'a oraz (11) dla n ≤ 6 i −n ≤ α ≤ 4; (12) dla n ≤ 6; (13) na 40 losowych szachownicach z n ≤ 6; przykład 4 dla n ≤ 8 (z obu rachunkami); 5(a), 5(b) (z n! = Σ C(n, k) d_k) i 5(c) (obie zależności, rekurencja dla D_(n,m) dla n ≤ 10, wzór na D_n(t) i D'_n(t) = n D_(n−1)(t)); (14)–(17) dla małych n, m, k; (18) i (19) przez rozwinięcie w szereg. Błędów nie znaleziono. %%
 %% Dopisane (nie ma ich u Riordana): uwaga o symetrii R_(m,n) = R_(n,m) i o tym, że założenie m ≤ n dotyczy tylko postaci ostatniego wyrazu; uzasadnienie (12) „widać od razu”; różnowartościowość podstawienia jako uzasadnienie „równoważności” w (13) i odczytanie (13) jako r_k (n − k)! = Σ C(j, k) A_(n,j); porównanie współczynników przy R_(n,m) uzasadnione różnymi stopniami; „bo pozostałe składniki się redukują” w dowodzie indukcyjnym; uzasadnienie D'_n(t) = n D_(n−1)(t). U Riordana „dla całkowitych α”; tu α ≥ −n, żeby prostokąt n × (n + α) istniał (sprawdzone też dla ujemnych α). %%
 %% Oznaczenia: Riordan pisze (n)_k na potęgę ubywającą; tu n^(k) z podkreśleniem, jak w potegi-kroczace.md. Riordan pisze D_k zamiast d_k i L_n^α zamiast L_n^(α). We wzorze (16) Riordan ma R_(m−1,n−1); operatory E_m i E_n działają na wskaźnik o danej nazwie niezależnie od jego miejsca, a R_(m,n) = R_(n,m), więc to to samo co R_(n−1,m−1). Odwołania do rozdziału 3: rekurencja Eulera to wzór (3.24), a D'_n(t) = n D_(n−1)(t) to wzór (3.19); Riordan zaznacza, że zgodność z wynikiem zadania 3.6 wymaga tej równości. %%
@@ -465,6 +507,11 @@ $$
 gdzie $Q_j(x)$ to dopełnienie $R_j(x)$ w prostokącie $(m-j) \times (n-j)$.
 Na przykład [[#Rozkład względem pola|rozkład względem pola]] $R(x, C) = R(x, C_e) + x R(x, C_i)$ daje $Q = Q_e - x Q_i$, gdzie $Q_e$ to wieżomian dopełnienia $C_e$ w prostokącie $m \times n$, a $Q_i$ wieżomian dopełnienia $C_i$ w prostokącie $(m-1) \times (n-1)$ bez wiersza i kolumny wybranego pola.
 
+Dopełnieniem prostokąta $m \times n$ w prostokącie $m \times (n+p)$ jest prostokąt $m \times p$, więc ze wzoru (22)^[ [[riordan1978|Riordan (1978)]], zadanie 2, s. 184 ]
+$$
+R_{m,p}(x) = \sum_k (-x)^k {m \choose k} {n \choose k} k! \, R_{m-k,n+p-k}(x).
+$$
+
 ### Wielomiany trafień dopełnień
 
 Niech $R(x)$ i $Q(x)$ będą wieżomianami szachownic, które dopełniają się w kwadracie o boku $n$, a
@@ -492,6 +539,63 @@ $$
 \sum_k r_k x^k (n-k)! = \sum_k q_k (-x)^k (1+x)^{n-k} (n-k)!.
 $$
 Dla $x = -1$ po prawej stronie zostaje tylko składnik $k = n$, więc $\sum_k (-1)^k r_k (n-k)! = q_n$: permutacje, które omijają wszystkie pola jednej szachownicy, to rozstawienia $n$ wież na jej dopełnieniu.
+
+### Dopełnienie przekątnej
+
+Przykład 8 uogólnia się na kwadrat o boku $n$^[ [[riordan1978|Riordan (1978)]], zadanie 10, s. 187–188 ].
+Wieżomian $Q_n(x)$ dopełnienia przekątnej, czyli szachownicy problemu rencontres, wynosi
+$$
+Q_n(x) = \sum_{k=0}^n {n \choose k} (-x)^k S_{n-k}(x) = (S - x)^n, \qquad S^k = S_k(x),
+$$
+na przykład $Q_0 = Q_1 = 1$, $Q_2 = (1+x)^2$ i $Q_3 = 1 + 6x + 9x^2 + 2x^3$.
+Spełnia on rekurencje
+$$
+\begin{aligned}
+Q_{n+1}(x) &= (1 + 2nx) Q_n(x) - n(n-2) x^2 Q_{n-1}(x) - n(n-1) x^3 Q_{n-2}(x), \\
+Q_n'(x) &= n(n-1) [Q_{n-1}(x) + x Q_{n-2}(x)].
+\end{aligned}
+$$
+Jeśli $Q_n(x) = \sum_k Q_{n,k} x^k$, to
+$$
+Q_{n,k} = {n \choose k} \frac{\Delta^k (n-k)!}{(n-k)!} = {n \choose k} d_{n,n-k}, \qquad \text{gdzie} \quad d_{n,k} = \frac{\Delta^{n-k} k!}{k!};
+$$
+na przykład $Q_{n,0} = 1$, $Q_{n,1} = n(n-1)$, $Q_{n,2} = {n \choose 2}(n^2 - 3n + 3)$ i $Q_{n,n} = d_n$, a ponadto $k Q_{n,k} = n(n-1)(Q_{n-1,k-1} + Q_{n-2,k-2})$.
+Liczba $k! \, d_{n,k} = \Delta^{n-k} k!$ to liczba permutacji zbioru $n$-elementowego bez punktów stałych wśród ustalonych $n-k$ elementów, czyli $D_n(0, k)$ w oznaczeniach [[#Przykład: niepełne nieporządki|niepełnych nieporządków]].
+Liczby $d_{n,k}$ spełniają rekurencje
+$$
+k d_{n,k} = d_{n,k-1} + d_{n-1,k-1}, \qquad d_{n,k} = (n-k) d_{n-1,k} + d_{n-1,k-1} = (n-1) d_{n-1,k} + (n-k-1) d_{n-2,k},
+$$
+a ich pierwsze wartości to:
+
+| $n \backslash k$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 1 | | | | | | | |
+| 1 | 0 | 1 | | | | | | |
+| 2 | 1 | 1 | 1 | | | | | |
+| 3 | 2 | 3 | 2 | 1 | | | | |
+| 4 | 9 | 11 | 7 | 3 | 1 | | | |
+| 5 | 44 | 53 | 32 | 13 | 4 | 1 | | |
+| 6 | 265 | 309 | 181 | 71 | 21 | 5 | 1 | |
+| 7 | 1854 | 2119 | 1214 | 465 | 134 | 31 | 6 | 1 |
+
+Odpowiadający $Q_n(x)$ wielomian trafień to^[ [[riordan1978|Riordan (1978)]], zadanie 11, s. 188–189 ]
+$$
+A_n(t) = \sum_k Q_{n,k} (n-k)! \, (t-1)^k = \sum_k {n \choose k} d_k t^k = (1 + dt)^n = t^n D_n(t^{-1}),
+$$
+zgodnie z (24): permutacja ma $k$ elementów na polach dopełnienia, gdy ma $n-k$ punktów stałych.
+Na przykład $A_2(t) = 1 + t^2$ i $A_3(t) = 1 + 3t^2 + 2t^3$ (to $M_3(t)$ z przykładu 8).
+Stąd
+$$
+\sum_n A_n(t) \frac{u^n}{n!} = \frac{e^{u(1-t)}}{1 - ut}, \qquad A_n(t) = nt A_{n-1}(t) + (1-t)^n,
+$$
+a [[#Wielomian trafień prostokąta|wzór (13)]] daje $n! \, Q_n(x) = \sum_k {n \choose k} d_k R_{n,k}(x)$.
+
+W prostokącie o $n$ wierszach i $m \le n$ kolumnach dopełnienie $m$ pól $(i, i)$ ma wieżomian^[ [[riordan1978|Riordan (1978)]], zadanie 12, s. 189–190 ]
+$$
+Q_{n,m}(x) = \sum_k {m \choose k} (-x)^k R_{n-k,m-k}(x) = \sum_k {m \choose k} d_{n,n-k} \, x^k,
+$$
+spełniający dla $m < n$ rekurencję $Q_{n,m}(x) = Q_{n-1,m}(x) + mx \, Q_{n-1,m-1}(x)$.
+Odpowiadający mu wielomian trafień dla $n$ elementów to $A_{n,m}(t) = (d+1)^{n-m} (1 + td)^m = t^m D_n(t^{-1}, n-m)$.
 
 %% Sprawdzone numerycznie: (22) na 60 losowych szachownicach w prostokątach do 4 × 5; przykład 8 (oba rachunki, N_3 i M_3); (23) na 60 losowych szachownicach, zarówno dla rozkładu względem pola, jak i dla dowolnego formalnego podziału R(x) na składniki x^j R_j(x); (24), (25) i wniosek dla x = −1 na 40 losowych szachownicach w kwadratach do 5 × 5. Błędów nie znaleziono. %%
 %% Dopisane (nie ma ich u Riordana): opis dowodu (22) w terminach rozstawień wież (Riordan opisuje go w języku N(a'b'c'…) z twierdzenia 3.1), uwaga „z dokładnością do przestawienia kolumn” (dopełnienie przekątnej nie jest dosłownie planszą ménage z permutacje-z-ograniczeniami.md, tylko staje się nią po przestawieniu kolumn; wieżomiany są równe), przykład (23) dla rozkładu względem pola i wniosek z twierdzenia 2 dla x = −1. Terminologia: complement – dopełnienie. %%
@@ -589,6 +693,59 @@ Kłopot z twierdzeniem 5 polega na znalezieniu odpowiednich pól.
 Pomaga w tym następująca definicja: dwa pola danej szachownicy są **równoważne ze względu na rozkład**, jeśli równoważne są ich szachownice włączenia albo ich szachownice wyłączenia.
 Ze wzoru (7), w którym rozkłada się wieżomian jednej i tej samej szachownicy, równoważność szachownic włączenia pociąga równoważność szachownic wyłączenia i na odwrót.
 
+### Więcej przykładów
+
+Z twierdzenia 3 wynikają równoważności^[ [[riordan1978|Riordan (1978)]], zadanie 13, s. 190 ]
+
+```
+× × ×   ∼   × ×
+  ×         × ×
+
+× × × × ×   ∼   × × ×
+  × × ×         × × ×
+    ×           × × ×
+```
+
+i ogólnie „piramida” o wierszach długości $2n-1, 2n-3, \ldots, 3, 1$ jest równoważna kwadratowi o boku $n$.
+Porównanie liczb pól daje stąd tożsamość $1 + 3 + \ldots + (2n-1) = n^2$.
+Dowód idzie przez indukcję.
+Środkowa kolumna piramidy jest pełna, więc z twierdzenia 3 wystarczy pokazać, że piramida bez środkowej kolumny jest równoważna prostokątowi $n \times (n-1)$.
+Górny wiersz tej szachownicy jest pełny, a pod nim leży mniejsza piramida bez środkowej kolumny, z założenia indukcyjnego równoważna prostokątowi $(n-1) \times (n-2)$.
+Twierdzenie 3 (dla wierszy zamiast kolumn) pozwala ją nim zastąpić.
+Powstaje pełny prostokąt $n \times (n-2)$ i $n$ pozostałych pól górnego wiersza, a te pola (wieżomian $1 + nx$) można z kolei zastąpić pełną kolumną.
+
+W szachownicy trójkątnej o wierszach długości $1, 2, \ldots, n$ pola na przeciwprostokątnej są równoważne ze względu na rozkład, i tak samo pola na każdej prostej do niej równoległej^[ [[riordan1978|Riordan (1978)]], zadanie 4, s. 185 ].
+
+Szachownica jest **samodopełniająca się** w prostokącie $m \times n$, jeśli jest równoważna swojemu dopełnieniu w tym prostokącie^[ [[riordan1978|Riordan (1978)]], zadanie 5, s. 185 ].
+Współczynniki o nieparzystych wskaźnikach jej wieżomianu muszą wtedy spełniać zależności takie jak
+$$
+2 r_1 = mn, \qquad 24 r_3 = 12(m-2)(n-2) r_2 - m^{\underline{3}} n^{\underline{3}},
+$$
+natomiast współczynniki o parzystych wskaźnikach nie są wyznaczone.
+W prostokącie $2 \times 2$ obie szachownice
+
+```
+× ×       ×
+            ×
+```
+
+są samodopełniające się, ale mają różne wieżomiany, $1 + 2x$ i $1 + 2x + x^2$.
+W prostokącie $2 \times 4$ szachownice
+
+```
+× ×       × × ×
+× ×       ×
+```
+
+mają ten sam wieżomian $1 + 4x + 2x^2$, a również samodopełniająca się szachownica
+
+```
+× ×
+    × ×
+```
+
+ma wieżomian $1 + 4x + 4x^2$.
+
 ### Szachownice spójne o niewielu polach
 
 Tablica 1 u Riordana zawiera wszystkie różne wieżomiany spójnych szachownic o co najwyżej sześciu polach, wraz z szachownicami^[ [[riordan1978|Riordan (1978)]], tablica 1, s. 193–194 ]:
@@ -638,3 +795,4 @@ Suma współczynników $L_n(1)$ spełnia rekurencję Fibonacciego z $L_0(1) = 1$
 %% Sprawdzone numerycznie: wieżomiany wszystkich narysowanych szachownic (także oczywistych równoważności) i rozkłady na czynniki; to, że żadna szachownica o 4 polach nie ma wieżomianu 1 + 4x + x² (przegląd wszystkich 4-elementowych podzbiorów kwadratu 4 × 4); wzór na R_k z dowodu twierdzenia 3 na 60 losowych szachownicach; (a) jako A + C; twierdzenie 4 dla par (a)–(d) w kilku prostokątach i dla wszystkich szachownic 3 × 3 w prostokącie 3 × 4; rozkłady z przykładu do twierdzenia 5; tablica 1: przegląd wszystkich spójnych szachownic o n ≤ 7 polach daje dla n = 1, …, 6 dokładnie wieżomiany z tablicy (1, 1, 2, 3, 6, 12 wieżomianów), a dla n = 7 wieżomianów jest 24; dla n ≤ 7 jedynym dwumianem jest 1 + nx, jedynym wieżomianem o największej sumie współczynników jest L_n(x), schodki z n polami mają wieżomian L_n(x), a L_n(x) spełnia (27). %%
 %% Błąd w książce: na s. 182, w dowodzie, że twierdzenie 4 obejmuje twierdzenie 3, stoi „the complement of D − B on the same rectangle is A + B and, by Theorem 4 again, A + B ∼ A + C”; powinno być B + C w obu miejscach. Do sprawdzenia w egzemplarzu, bo odczytane ze skanu. Szkic dowodu, że L_n(x) jest największy, ma lukę opisaną w tekście; samo twierdzenie zgadza się dla n ≤ 7 (w języku grafów: liczba wszystkich skojarzeń, czyli indeks Hosoyi, spójnego grafu dwudzielnego o n krawędziach). %%
 %% Dopisane (nie ma ich u Riordana): rozkłady (b) i (c) na czynniki, uzasadnienie, że 1 + 4x + x² nie jest wieżomianem, rozkład (a) jako A + C, wieżomiany szachownic włączenia i wyłączenia w przykładzie do twierdzenia 5, liczba 24 wieżomianów dla siedmiu pól, uwaga o luce w dowodzie dla L_n(x) i związek L_n(1) = F_(n+2) z liczbami Fibonacciego. Plansze w (a)–(d) przerysowane ze skanu; dokładne położenie niektórych pól (np. dolnych pól w środkowej szachownicy z (b)) może się różnić od oryginału, ale wieżomiany się zgadzają. Twierdzenie 3 Riordan zawdzięcza Irvingowi Kaplansky'emu (prywatna korespondencja), nie żadnej z jego prac z bibliografii rozdziału. Terminologia: equivalent – równoważne; equivalent for expansion – równoważne ze względu na rozkład; inclusion/exclusion board – szachownica włączenia/wyłączenia. %%
+%% Zadania do rozdziału 7 (s. 184–193), sprawdzone numerycznie: 1 (wartości S_1–S_4, obie rekurencje, funkcja tworząca i równania dla niej z części (b)); 2 dla m ≤ 5, n, p ≤ 4; 3 (permanent dla n ≤ 6 i obie rekurencje; f_k = D_k(t, 1) to dopowiedzenie); 4 dla n ≤ 7, wszystkie proste równoległe do przeciwprostokątnej, zarówno szachownice włączenia, jak i wyłączenia; 5 dla wszystkich szachownic w prostokątach do 3 × 4 i 2 × 5 (w 3 × 3 samodopełniających się nie ma, bo mn jest nieparzyste) i przykłady; 10, 11, 12 w całości (tabela d_(n,k) się zgadza; w skanie „30)” to 309); 13 dla n ≤ 5 (dowód indukcyjny dopisany; to szczególny przypadek kryterium Goldmana–Joichiego–White'a dla szachownic Ferrersa); 14 w całości, także po przepisaniu na oznaczenia przykładu 2. Uwaga: w zadaniu 14 Riordan pisze D_n(t, m) dla m ograniczonych elementów, a w przykładzie 2 drugi argument to liczba elementów dowolnych, n − m; w notatce wszystko zapisano w oznaczeniach przykładu 2. Zadania 6–9 i 15–20 trafiły do permutacje-z-ograniczeniami.md i dopasowywanie-kart.md. %%
