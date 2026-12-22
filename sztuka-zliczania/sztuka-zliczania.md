@@ -24,7 +24,7 @@ Szczególne rodziny permutacji opisują osobne notatki:
 - [[nieporzadki|Nieporządki]], czyli permutacje bez punktów stałych
 - [[inwolucje|Inwolucje]]
 - [[permutacje-rosnaco-malejace|Permutacje rosnąco-malejące]]
-- [[permutacje-z-ograniczeniami|Permutacje z ograniczeniami pozycji]], a wśród nich problem ménage
+- [[permutacje-z-ograniczeniami|Permutacje z ograniczeniami pozycji]], a wśród nich problem ménage, oraz zliczające je [[wiezomiany|wieżomiany]]
 
 ## Zliczanie funkcji
 

@@ -26,6 +26,8 @@ Zadanie pochodzi od Aignera^[ [[aigner2007|Aigner, A course in enumeration]], s.
 Wyprowadzenie pierwszej rekurencji: patrz to cytowanie.
 Druga wynika z niej bez trudu: dla $e_n = d_n - n d_{n-1}$ mamy $e_n = -d_{n-1} + (n-1) d_{n-2} = -e_{n-1}$, a $e_1 = d_1 - d_0 = -1$, więc $e_n = (-1)^n$.
 
+Ogólniejszą rekurencję $D_n(t) = n D_{n-1}(t) + (t-1)^n$ dla wielomianu $D_n(t)$, który zlicza permutacje według liczby punktów stałych, wyprowadza Riordan za pomocą [[wiezomiany#Przykład: nieporządki|wieżomianów]]; dla $t = 0$ daje ona drugą z powyższych rekurencji.
+
 %% Etykieta w LaTeXu: aigner_1_52. W LaTeXu rekurencja miała postać d_n = (n-1)(d_{n-1} + d_{n-1}) (literówka, powinno być d_{n-2}); sprawdzone, że wersja z d_{n-2} daje 1, 0, 1, 2, 9, 44, …, a wersja z d_{n-1} nie. Rozwiązanie w LaTeXu: „patrz Aigner, s. 30, 31”; wyprowadzenie drugiej rekurencji z pierwszej dopisane. W LaTeXu było „tak jak Euler około 1809 roku”; Euler zmarł w 1783 roku, a jego artykuł „Calcul de la probabilité dans le jeu de rencontre” (E201) ukazał się w Mémoires de l'académie des sciences de Berlin, t. 7, w 1753 roku (według Euler Archive); datę usunięto z tekstu do rozstrzygnięcia. %%
 
 ## Wzór z zasady włączeń i wyłączeń

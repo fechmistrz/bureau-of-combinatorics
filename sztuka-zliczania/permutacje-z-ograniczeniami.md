@@ -42,6 +42,11 @@ Najciekawsze są jego zdaniem trzy rodzaje plansz:
 
 Problemem tego rodzaju jest też zadanie o [[permutacje#Permutacje o ograniczonym przesunięciu|permutacjach o ograniczonym przesunięciu]]: krzyżyki zajmują w nim całą planszę poza pasem złożonym z głównej przekątnej i dwóch przekątnych po każdej jej stronie.
 
+## Problem wież
+
+Każdy problem permutacji z ograniczeniami pozycji sprowadza się do rozstawiania nieatakujących się wież na polach z krzyżykami^[ [[riordan1978|Riordan (1978)]], s. 165 ].
+Liczby takich rozstawień zbiera wieżomian planszy, a on wyznacza wielomian trafień, który zlicza permutacje według liczby elementów stojących na zakazanych pozycjach; patrz notatka o [[wiezomiany|wieżomianach]].
+
 ## Prostokąty łacińskie
 
 Z planszami schodkowymi wiążą się prostokąty łacińskie^[ [[riordan1978|Riordan (1978)]], s. 164 ].
@@ -72,5 +77,5 @@ Jeżeli wszystkie karty są różne, nowy stos zaczyna się przy każdym spadku,
 
 %% Sprawdzone zliczaniem: liczby rozwiązań zredukowanego problemu ménage dla n ≤ 8 (dla n = 1, 2 jest ich 0); liczba wszystkich rozsadzeń przy 2n rozróżnialnych miejscach równa 2·n! razy liczba rozwiązań problemu zredukowanego dla n = 2, 3, 4 (0, 12, 96); L(2, n) = n!·d_n dla n ≤ 5; problem Newcomba dla różnych kart a liczby Eulera dla n ≤ 7. Wartości liczb ménage, przykład L(2, 4) i związek problemu Newcomba z liczbami Eulera nie pochodzą z sekcji 7.1 Riordana; dopisane. U Riordana „2n!” oznacza 2·n!, nie (2n)!. Riordan pisze D_n („displacement number” z rozdziału 3); tu d_n, jak w nieporzadki.md. W A000179 pierwsze wyrazy to a(0) = 1, a(1) = −1 (konwencja wzoru Toucharda). %%
 %% Przy nazwie problemu ménage Riordan odsyła do pozycji 11 bibliografii rozdziału 7 (Lucas); do uzupełnienia razem z bibliografią rozdziału. Pracy Eulera z 1782 roku Riordan w tym miejscu nie cytuje. %%
-%% „Różne problemy”: Riordan nie precyzuje, kiedy dwa problemy uważa za takie same. Policzone dla n = 1, 2, 3, 4: klas plansz n × n względem permutacji wierszy i kolumn jest 2, 7, 36, 317, a jeśli dopuścić jeszcze transpozycję, 2, 6, 26, 192; różnych ciągów (r_0, r_1, …, r_n), gdzie r_k to liczba rozstawień k nieatakujących się wież na polach z krzyżykami (czyli różnych wielomianów wieżowych), jest 2, 6, 24, 142. %%
+%% „Różne problemy”: Riordan nie precyzuje, kiedy dwa problemy uważa za takie same. Policzone dla n = 1, 2, 3, 4: klas plansz n × n względem permutacji wierszy i kolumn jest 2, 7, 36, 317, a jeśli dopuścić jeszcze transpozycję, 2, 6, 26, 192; różnych ciągów (r_0, r_1, …, r_n), gdzie r_k to liczba rozstawień k nieatakujących się wież na polach z krzyżykami (czyli różnych wieżomianów), jest 2, 6, 24, 142. %%
 %% Nazwa notatki wzorowana na partycje-z-ograniczeniami.md; spotyka się też „permutacje z zabronionymi pozycjami”. %%
