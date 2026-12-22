@@ -216,3 +216,203 @@ W nawiasie kwadratowym jest tyle składników, ile pól rozkładu, i każdy zawi
 
 %% Sprawdzone numerycznie: (6) na 40 losowych parach rozłącznych szachownic 3 × 3; (7) na 80 losowych szachownicach 4 × 5 z losowym polem; (8) dla 2–4 losowych pól na 60 szachownicach 4 × 4 (składniki z polami, których nie da się włączyć razem, są zerami); (8a) dla całego wiersza na 40 szachownicach 4 × 5; wszystkie wartości z przykładu 3. Błędów nie znaleziono. %%
 %% Dopisane (nie ma ich u Riordana): uzasadnienie (6), uwaga o zerowym składniku R(i_1 i_2), wieżomiany C_i i C_e w pierwszym rachunku przykładu 3 oraz spostrzeżenie, że w drugim rachunku szachownica C_e to odbita szachownica trójkątna. Riordan nazywa zapis (8) symbolicznym „jak wzór (3.1a)” z rozdziału 3 i nie definiuje szachownicy spójnej; tu: takiej, której nie da się podzielić na dwie rozłączne części. %%
+
+## Szachownice prostokątne
+
+Niech $R_{m,n}(x)$ oznacza wieżomian prostokąta o $m$ wierszach i $n$ kolumnach^[ [[riordan1978|Riordan (1978)]], s. 170 ].
+Rozkład (8a) względem wszystkich $n$ pól jednego wiersza daje
+$$
+R_{m,n}(x) = R_{m-1,n}(x) + xn R_{m-1,n-1}(x), \tag{9}
+$$
+bo $R(e_1 e_2 \cdots e_n)$ to prostokąt bez jednego wiersza, a każdy ze składników $R(e_1 \cdots e_{j-1} i_j e_{j+1} \cdots e_n)$ to prostokąt bez jednego wiersza i jednej kolumny.
+Tak samo, albo z symetrii,
+$$
+R_{m,n}(x) = R_{m,n-1}(x) + xm R_{m-1,n-1}(x). \tag{9a}
+$$
+
+Oczywiście $R_{1,n}(x) = 1 + nx$, a ze wzoru (9)
+$$
+\begin{aligned}
+R_{2,n}(x) &= 1 + 2nx + n(n-1)x^2, \\
+R_{3,n}(x) &= 1 + 3nx + 3n(n-1)x^2 + n(n-1)(n-2)x^3.
+\end{aligned}
+$$
+To sugeruje, że dla $m \le n$
+$$
+R_{m,n}(x) = 1 + mnx + {m \choose 2} n^{\underline{2}} x^2 + \ldots + {m \choose k} n^{\underline{k}} x^k + \ldots + n^{\underline{m}} x^m, \tag{10}
+$$
+gdzie $n^{\underline{k}} = n(n-1) \cdots (n-k+1)$ to [[potegi-kroczace|potęga ubywająca]].
+Dowodzi się tego indukcją względem $m$ ze wzoru (9).
+Prościej jednak rozumować wprost: $k$ nieatakujących się wież zajmuje $k$ wierszy i $k$ kolumn, czyli stoi na pewnej szachownicy $k \times k$, na której można je rozstawić na $k!$ sposobów, a taką szachownicę wybiera się na ${m \choose k}{n \choose k}$ sposobów (wiersze i kolumny).
+Stąd
+$$
+r_k = k! {m \choose k} {n \choose k} = {m \choose k} n^{\underline{k}}.
+$$
+To wyrażenie jest symetryczne względem $m$ i $n$, więc $R_{m,n} = R_{n,m}$, a założenie $m \le n$ potrzebne jest tylko po to, by ostatnim wyrazem we wzorze (10) było $n^{\underline{m}} x^m$.
+
+### Wielomiany Laguerre'a
+
+Wieżomiany prostokątów można też wyrazić przez wielomiany Laguerre'a^[ [[riordan1978|Riordan (1978)]], s. 171; Riordan podaje definicję za: A. Erdélyi i in., *Higher Transcendental Functions*, t. 2, Nowy Jork 1953, s. 188 ], określone wzorem
+$$
+n! \, L_n^{(\alpha)}(x) = e^x x^{-\alpha} \frac{d^n}{dx^n} \big( e^{-x} x^{n+\alpha} \big),
+$$
+czyli $L_0^{(\alpha)}(x) = 1$, $L_1^{(\alpha)}(x) = \alpha + 1 - x$ i ogólnie
+$$
+L_n^{(\alpha)}(x) = \sum_{k=0}^n {n + \alpha \choose n - k} \frac{(-x)^k}{k!}.
+$$
+Stąd dla całkowitych $\alpha \ge -n$
+$$
+R_{n,n+\alpha}(x) = n! \, x^n L_n^{(\alpha)}(-x^{-1}). \tag{11}
+$$
+
+### Wielomian trafień prostokąta
+
+Jeśli pola zakazane dla permutacji $n$ elementów tworzą prostokąt $m \times n$ (a więc $m \le n$), to ze wzoru (1)
+$$
+N_n(t) = \sum_j N_{n,j} t^j = \sum_k {m \choose k} {n \choose k} k! \, (n-k)! \, (t-1)^k = n! \, t^m. \tag{12}
+$$
+Każda permutacja ma więc dokładnie $m$ elementów na zakazanych pozycjach, co zresztą widać od razu: każda z $m$ pozycji (wierszy) jest zakazana dla wszystkich elementów.
+
+Wzór (12) sprawia, że wieżomiany prostokątów zajmują w teorii permutacji z ograniczeniami pozycji centralne miejsce^[ [[riordan1978|Riordan (1978)]], s. 171 ].
+Niech $R(x)$ będzie wieżomianem dowolnej szachownicy pól zakazanych dla permutacji $n$ elementów, a $A_n(t) = \sum_j A_{n,j} t^j$ odpowiadającym mu wielomianem trafień.
+Ze wzoru (3) $A_n(t) = R\big((t-1)E^{-1}\big) \, n!$, a ze wzoru (12) $n! \, t^j = R_{n,j}\big((t-1)E^{-1}\big) \, n!$, więc
+$$
+n! \, R\big((t-1)E^{-1}\big) \, n! = \sum_j A_{n,j} R_{n,j}\big((t-1)E^{-1}\big) \, n!,
+$$
+co jest równoważne równości
+$$
+n! \, R(x) = \sum_j A_{n,j} R_{n,j}(x), \tag{13}
+$$
+bo podstawienie $x^k \mapsto (n-k)! \, (t-1)^k$ jest różnowartościowe.
+Współczynnik przy $x^k$ w $R_{n,j}(x)$ to ${j \choose k} n^{\underline{k}}$, więc po porównaniu współczynników wzór (13) okazuje się inaczej zapisaną równością $r_k (n-k)! = \sum_j {j \choose k} A_{n,j}$ z dowodu wzoru (1).
+Riordan stosuje go do wyprowadzania rekurencji i „ciekawych tożsamości”.
+
+### Przykład: nieporządki raz jeszcze
+
+W problemie rencontres $R(x) = (1+x)^n$, a wielomian trafień to $D_n(t) = (d+t)^n$, czyli $A_{n,j} = {n \choose j} d_{n-j}$^[ [[riordan1978|Riordan (1978)]], przykład 4, s. 172 ].
+Wzór (13) daje „ciekawą tożsamość”
+$$
+n! \, (1+x)^n = \sum_j {n \choose j} d_{n-j} R_{n,j}(x),
+$$
+na przykład
+$$
+\begin{aligned}
+2(1+x)^2 &= R_{2,0} + R_{2,2} = 1 + (1 + 4x + 2x^2), \\
+6(1+x)^3 &= 2R_{3,0} + 3R_{3,1} + R_{3,3} = 2 + 3(1 + 3x) + (1 + 9x + 18x^2 + 6x^3).
+\end{aligned}
+$$
+
+Różniczkowanie tej tożsamości, w której $\frac{d}{dx}(1+x)^n = n(1+x)^{n-1}$, daje^[ [[riordan1978|Riordan (1978)]], przykład 5, s. 172–173 ]
+$$
+\sum_m {n \choose m} d_{n-m} \frac{d}{dx} R_{n,m}(x) = n^2 \sum_m {n-1 \choose m} d_{n-1-m} R_{n-1,m}(x),
+$$
+skąd $\frac{d}{dx} R_{n,m}(x) = nm R_{n-1,m-1}(x)$; ten wzór wynika zresztą od razu z (10).
+
+Symbolicznie tożsamość z przykładu ma postać
+$$
+n! \, (1+x)^n = (d + R_{n,\cdot})^n,
+$$
+gdzie po rozwinięciu $d^k$ zastępuje się przez $d_k$, a $R_{n,\cdot}^k$ przez $R_{n,k}(x)$.
+Ponieważ $R_{n,k}(0) = 1$, podstawienie $x = 0$ daje znaną z rozdziału 3 równość $n! = (d+1)^n$, czyli $n! = \sum_k {n \choose k} d_k$ (patrz [[nieporzadki#Funkcja tworząca|funkcja tworząca nieporządków]]).
+Zapis $n! \, (1+x)^n = (d + 1 + R_{n,\cdot} - 1)^n$ daje z kolei
+$$
+\sum_m {n \choose m} n! \, x^m = \sum_m {n \choose m} (n-m)! \, (R_{n,\cdot} - 1)^m,
+$$
+co sugeruje, że $n^{\underline{m}} x^m = (R_{n,\cdot} - 1)^m$, na przykład
+$$
+\begin{aligned}
+nx &= R_{n,1} - R_{n,0}, \\
+n(n-1)x^2 &= R_{n,2} - 2R_{n,1} + R_{n,0}.
+\end{aligned}
+$$
+Dowód przez indukcję względem $m$: rozbicie ${m+1 \choose k} = {m \choose k} + {m \choose k-1}$ i wzór (9a) w postaci $R_{n,m+1-k} = R_{n,m-k} + nx R_{n-1,m-k}$ dają
+$$
+(R_{n,\cdot} - 1)^{m+1} = \sum_k {m+1 \choose k} (-1)^k R_{n,m+1-k} = nx \sum_k {m \choose k} (-1)^k R_{n-1,m-k} = nx (R_{n-1,\cdot} - 1)^m,
+$$
+bo pozostałe składniki się redukują.
+Równości
+$$
+n^{\underline{m}} x^m = (R_{n,\cdot} - 1)^m, \qquad R_{n,m}(x) = \big(1 + (n)x\big)^m \qquad (m \le n),
+$$
+gdzie w drugiej $(n)^k$ zastępuje się przez $n^{\underline{k}}$, są wzajemnie odwrotne; druga to inna postać wzoru (10).
+
+### Rekurencja dla liczb rencontres
+
+Niech, jak w rozdziale 3, $D_{n,m} = {n \choose m} d_{n-m}$ oznacza liczbę permutacji zbioru $n$-elementowego o dokładnie $m$ punktach stałych^[ [[riordan1978|Riordan (1978)]], przykład 5(c), s. 173 ].
+Równość $n! \, (1+x)^n = n(1+x) \big[(n-1)! \, (1+x)^{n-1}\big]$ prowadzi do rekurencji dla liczb $D_{n,m}$, jeśli $n(1+x) R_{n-1,m}$ da się wyrazić przez wieżomiany prostokątów, w których jeden wymiar jest równy $n$.
+Potrzebne zależności wynikają z (9) i (9a):
+$$
+R_{n,m+1} - R_{n,m} = nx R_{n-1,m}, \qquad (n-m) R_{n,m} + m R_{n,m-1} = n R_{n-1,m},
+$$
+więc
+$$
+R_{n,m+1} + (n-m-1) R_{n,m} + m R_{n,m-1} = n(1+x) R_{n-1,m}
+$$
+i
+$$
+\sum_m D_{n,m} R_{n,m} = \sum_m D_{n-1,m} \big[ R_{n,m+1} + (n-m-1) R_{n,m} + m R_{n,m-1} \big].
+$$
+Wielomiany $R_{n,0}, R_{n,1}, \ldots, R_{n,n}$ mają różne stopnie, więc można porównać przy nich współczynniki:
+$$
+D_{n,m} = D_{n-1,m-1} + (n-m-1) D_{n-1,m} + (m+1) D_{n-1,m+1}.
+$$
+Dla $m = 0$ jest to
+$$
+D_{n,0} = (n-1) D_{n-1,0} + D_{n-1,1} = (n-1) (D_{n-1,0} + D_{n-2,0}),
+$$
+czyli rekurencja Eulera $d_n = (n-1)(d_{n-1} + d_{n-2})$ z notatki o [[nieporzadki#Rekurencja|nieporządkach]].
+Dla wielomianu $D_n(t) = \sum_m D_{n,m} t^m$ rekurencja daje
+$$
+D_n(t) = (n - 1 + t) D_{n-1}(t) + (1-t) D'_{n-1}(t),
+$$
+co zgadza się z [[#Przykład: nieporządki|wcześniejszą rekurencją]] $D_n(t) = n D_{n-1}(t) + (t-1)^n$, o ile $D'_n(t) = n D_{n-1}(t)$; to zaś wynika od razu z $D_n(t) = (d+t)^n$.
+
+### Operatory przesunięcia wskaźników
+
+Zależności między wieżomianami prostokątów z przykładu 5 porządkują operatory $E_n$ i $E_m$, określone wzorami^[ [[riordan1978|Riordan (1978)]], s. 173–174 ]
+$$
+E_n R_{n,m}(x) = R_{n+1,m}(x), \qquad E_m R_{n,m}(x) = R_{n,m+1}(x).
+$$
+Działają one tylko na wskaźniki, są od siebie niezależne i przemienne.
+Rekurencje (9) i (9a) są równoważne równościom
+$$
+\begin{aligned}
+\big[E_m E_n - E_n - (n+1)x\big] R_{n,m} &= 0, \\
+\big[E_m E_n - E_m - (m+1)x\big] R_{n,m} &= 0,
+\end{aligned} \tag{14}
+$$
+a ponieważ $R_{n,m} = R_{m,n}$, obie postaci to w istocie to samo.
+Pierwszą można zapisać jako $(E_m - 1) R_{n,m} = nx R_{n-1,m}$, skąd $(E_m - 1)^2 R_{n,m} = nx (E_m - 1) R_{n-1,m} = n(n-1)x^2 R_{n-2,m}$ i ogólnie
+$$
+(E_m - 1)^k R_{n,m} = n^{\underline{k}} x^k R_{n-k,m}. \tag{15}
+$$
+To nieco ogólniejsza postać równości $n^{\underline{m}} x^m = (R_{n,\cdot} - 1)^m = (E_m - 1)^m R_{n,0}$ z przykładu 5.
+
+Połączenie obu równości (14) daje zależność użytą w przykładzie 5(c):
+$$
+\big[(n-m) E_m E_n + m E_n - n E_m\big] R_{m-1,n-1} = 0, \tag{16}
+$$
+czyli $\big[n - m + m E_m^{-1} - n E_n^{-1}\big] R_{m,n} = 0$.
+Stąd $\big[n - m + m E_m^{-1}\big] R_{m,n} = n E_n^{-1} R_{m,n}$, dalej
+$$
+\big[(n-m)(n-m-1) + 2m(n-m) E_m^{-1} + m(m-1) E_m^{-2}\big] R_{m,n} = n(n-1) E_n^{-2} R_{m,n}
+$$
+i ogólnie
+$$
+\left[ \sum_j {k \choose j} (n-m)^{\underline{k-j}} \, m^{\underline{j}} \, E_m^{-j} \right] R_{m,n} = n^{\underline{k}} E_n^{-k} R_{m,n}, \tag{17}
+$$
+czyli symbolicznie $\big[(n-m) + (m) E_m^{-1}\big]^k R_{m,n} = n^{\underline{k}} E_n^{-k} R_{m,n}$, gdzie $(n-m)^k$ zastępuje się przez $(n-m)^{\underline{k}}$, a $(m)^k$ przez $m^{\underline{k}}$.
+
+### Funkcje tworzące
+
+Wreszcie^[ [[riordan1978|Riordan (1978)]], s. 174 ]
+$$
+\sum_m R_{m,n}(x) \frac{t^m}{m!} = (1 + xt)^n e^t, \tag{18}
+$$
+$$
+\sum_m \sum_n R_{m,n}(x) \frac{t^m u^n}{m! \, n!} = e^{t + u + xtu}. \tag{19}
+$$
+
+%% Sprawdzone numerycznie: (10) zliczaniem dla m, n ≤ 4 i symetria R_(m,n) = R_(n,m); (9), (9a), R_(2,n), R_(3,n) dla m, n ≤ 7; definicja (wzór Rodriguesa) i jawna postać wielomianów Laguerre'a oraz (11) dla n ≤ 6 i −n ≤ α ≤ 4; (12) dla n ≤ 6; (13) na 40 losowych szachownicach z n ≤ 6; przykład 4 dla n ≤ 8 (z obu rachunkami); 5(a), 5(b) (z n! = Σ C(n, k) d_k) i 5(c) (obie zależności, rekurencja dla D_(n,m) dla n ≤ 10, wzór na D_n(t) i D'_n(t) = n D_(n−1)(t)); (14)–(17) dla małych n, m, k; (18) i (19) przez rozwinięcie w szereg. Błędów nie znaleziono. %%
+%% Dopisane (nie ma ich u Riordana): uwaga o symetrii R_(m,n) = R_(n,m) i o tym, że założenie m ≤ n dotyczy tylko postaci ostatniego wyrazu; uzasadnienie (12) „widać od razu”; różnowartościowość podstawienia jako uzasadnienie „równoważności” w (13) i odczytanie (13) jako r_k (n − k)! = Σ C(j, k) A_(n,j); porównanie współczynników przy R_(n,m) uzasadnione różnymi stopniami; „bo pozostałe składniki się redukują” w dowodzie indukcyjnym; uzasadnienie D'_n(t) = n D_(n−1)(t). U Riordana „dla całkowitych α”; tu α ≥ −n, żeby prostokąt n × (n + α) istniał (sprawdzone też dla ujemnych α). %%
+%% Oznaczenia: Riordan pisze (n)_k na potęgę ubywającą; tu n^(k) z podkreśleniem, jak w potegi-kroczace.md. Riordan pisze D_k zamiast d_k i L_n^α zamiast L_n^(α). We wzorze (16) Riordan ma R_(m−1,n−1); operatory E_m i E_n działają na wskaźnik o danej nazwie niezależnie od jego miejsca, a R_(m,n) = R_(n,m), więc to to samo co R_(n−1,m−1). Odwołania do rozdziału 3: rekurencja Eulera to wzór (3.24), a D'_n(t) = n D_(n−1)(t) to wzór (3.19); Riordan zaznacza, że zgodność z wynikiem zadania 3.6 wymaga tej równości. %%
