@@ -66,7 +66,7 @@ Kolejny przypadek, rodzaj potrójnych schodków (po trzy krzyżyki w każdym wie
 
 ## Plansze prostokątne i trójkątne
 
-Plansze prostokątne pojawiają się, gdy niektóre elementy są jednakowe, na przykład w zadaniach o dopasowywaniu kart, takich jak w badaniach postrzegania pozazmysłowego^[ [[riordan1978|Riordan (1978)]], s. 164 ].
+Plansze prostokątne pojawiają się, gdy niektóre elementy są jednakowe, na przykład w zadaniach o [[dopasowywanie-kart|dopasowywaniu kart]], takich jak w badaniach postrzegania pozazmysłowego^[ [[riordan1978|Riordan (1978)]], s. 164 ].
 
 Plansze trójkątne wiążą się z **problemem Newcomba**, pochodzącym od Simona Newcomba.
 Talię kart o dowolnym składzie wykłada się na jeden stos, dopóki karty idą w porządku rosnącym, przy czym kartę równą poprzedniej liczy się jako wyższą; gdy pojawi się karta niższa od poprzedniej, zaczyna się nowy stos.

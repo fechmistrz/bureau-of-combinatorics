@@ -285,7 +285,7 @@ n! \, R(x) = \sum_j A_{n,j} R_{n,j}(x), \tag{13}
 $$
 bo podstawienie $x^k \mapsto (n-k)! \, (t-1)^k$ jest różnowartościowe.
 Współczynnik przy $x^k$ w $R_{n,j}(x)$ to ${j \choose k} n^{\underline{k}}$, więc po porównaniu współczynników wzór (13) okazuje się inaczej zapisaną równością $r_k (n-k)! = \sum_j {j \choose k} A_{n,j}$ z dowodu wzoru (1).
-Riordan stosuje go do wyprowadzania rekurencji i „ciekawych tożsamości”.
+Riordan stosuje go do wyprowadzania rekurencji i „ciekawych tożsamości”; wieżomiany prostokątów przydają się też w [[dopasowywanie-kart|dopasowywaniu kart]].
 
 ### Przykład: nieporządki raz jeszcze
 
