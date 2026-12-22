@@ -494,3 +494,146 @@ Dla $x = -1$ po prawej stronie zostaje tylko składnik $k = n$, więc $\sum_k (-
 
 %% Sprawdzone numerycznie: (22) na 60 losowych szachownicach w prostokątach do 4 × 5; przykład 8 (oba rachunki, N_3 i M_3); (23) na 60 losowych szachownicach, zarówno dla rozkładu względem pola, jak i dla dowolnego formalnego podziału R(x) na składniki x^j R_j(x); (24), (25) i wniosek dla x = −1 na 40 losowych szachownicach w kwadratach do 5 × 5. Błędów nie znaleziono. %%
 %% Dopisane (nie ma ich u Riordana): opis dowodu (22) w terminach rozstawień wież (Riordan opisuje go w języku N(a'b'c'…) z twierdzenia 3.1), uwaga „z dokładnością do przestawienia kolumn” (dopełnienie przekątnej nie jest dosłownie planszą ménage z permutacje-z-ograniczeniami.md, tylko staje się nią po przestawieniu kolumn; wieżomiany są równe), przykład (23) dla rozkładu względem pola i wniosek z twierdzenia 2 dla x = −1. Terminologia: complement – dopełnienie. %%
+
+## Równoważność
+
+Szachownice, które można upodobnić do siebie, przestawiając wiersze lub kolumny albo zamieniając wiersze z kolumnami, mają te same wieżomiany^[ [[riordan1978|Riordan (1978)]], s. 180 ].
+Takie szachownice nazywa się **równoważnymi** i oznacza symbolem $\sim$; na przykład
+
+```
+× ×   ∼   ×
+          ×
+
+× × ×   ∼   × ×     ∼     × ×
+× ×         × × ×       × × ×
+×           ×             ×
+```
+
+Są też mniej oczywiste przypadki równoważności^[ [[riordan1978|Riordan (1978)]], s. 180–181 ]:
+
+```
+(a)   × ×   ∼   × × ×
+      × ×           ×
+
+(b)   × × ×   ∼   × × ×   ∼   × × × ×
+      × ×           ×                 ×
+                    ×
+
+(c)   × × ×   ∼   × ×
+      ×           × ×
+        ×           ×
+          ×           ×
+
+(d)     × ×   ∼   ×
+      ×   ×       ×
+      × ×         × ×
+                    × ×
+```
+
+Te szachownice nie są przystające, a mimo to mają te same wieżomiany: (a) $1 + 4x + 2x^2$, (b) $1 + 5x + 4x^2$, (c) $1 + 6x + 9x^2 + 4x^3$, (d) $1 + 6x + 9x^2 + 2x^3$.
+Wieżomiany (b) i (c) rozkładają się na czynniki, które same są wieżomianami: $1 + 5x + 4x^2 = (1+x)(1+4x)$ i $1 + 6x + 9x^2 + 4x^3 = (1+x)^2(1+4x)$.
+Natomiast $1 + 6x + 9x^2 + 2x^3 = (1 + 4x + x^2)(1 + 2x)$, ale $1 + 4x + x^2$ wieżomianem nie jest.
+Szachownica o takim wieżomianie miałaby cztery pola, z których tylko jedna para, powiedzmy $a$ i $b$, się nie atakuje.
+Każde z dwóch pozostałych pól atakowałoby wtedy i $a$, i $b$, czyli leżałoby w wierszu jednego z nich i kolumnie drugiego.
+Te dwa pola są różne, więc jedno leżałoby w wierszu $a$ i kolumnie $b$, a drugie w wierszu $b$ i kolumnie $a$; ale takie dwa pola się nie atakują.
+
+Kiedy dwie szachownice są równoważne?
+Riordan pisze, że pełnej odpowiedzi nie znaleziono, ale coś mówią o tym następujące twierdzenia.
+
+### Twierdzenia o równoważności
+
+Pierwsze pochodzi od Irvinga Kaplansky'ego (z prywatnej korespondencji)^[ [[riordan1978|Riordan (1978)]], s. 181 ].
+Weźmy prostokąt o $m$ wierszach i $n + p$ kolumnach.
+Niech jego część $m \times n$ będzie w całości wypełniona i tworzy szachownicę $C$ o wieżomianie $R_{m,n}(x)$, a dwie równoważne szachownice $A$ i $B$ mieszczą się w pozostałej części $m \times p$.
+Przez $A + C$ oznacza się szachownicę złożoną z pól $A$ i $mn$ pól $C$.
+
+**Twierdzenie 3.** Jeśli szachownice $A$ i $B$ są równoważne, czyli mają ten sam wieżomian, to $A + C$ i $B + C$ też są równoważne.
+
+Dowód.
+Niech $R(x, A) = R(x, B) = \sum r_k x^k$ i $R(x, A + C) = \sum R_k x^k$.
+Wtedy
+$$
+R_k = \sum_{j=0}^k r_j {m-j \choose k-j} {n \choose k-j} (k-j)!,
+$$
+bo gdy na $A$ stoi $j$ wież, to na $C$ żadna wieża nie może stać w tych samych wierszach, a ${m-j \choose k-j}{n \choose k-j}(k-j)!$ to liczba rozstawień $k - j$ wież na prostokącie $(m-j) \times n$.
+Ten sam wzór daje współczynniki wieżomianu $B + C$, więc $R(x, B + C) = R(x, A + C)$.
+
+Przykładami tego twierdzenia są równoważność (a) i pierwsza z równoważności (b).
+W (a) wystarczy wziąć $m = 2$, $n = 1$ i $p = 2$: szachownica $A$ złożona z dwóch pól jednego wiersza i szachownica $B$ złożona z dwóch pól jednej kolumny mają ten sam wieżomian $1 + 2x$, a $A + C$ i $B + C$ to, z dokładnością do przestawienia kolumn, prawa i lewa szachownica z (a).
+
+Drugie twierdzenie obejmuje pierwsze^[ [[riordan1978|Riordan (1978)]], s. 181–182 ].
+
+**Twierdzenie 4.** Jeśli dwie szachownice są równoważne, to ich dopełnienia w dowolnym prostokącie też są równoważne.
+
+Wynika to od razu ze [[#Dopełnienia|wzoru (22)]].
+Twierdzenie 3 jest jego szczególnym przypadkiem.
+Niech $D$ oznacza całkowicie wypełniony prostokąt $m \times p$, a $D - A$ i $D - B$ dopełnienia $A$ i $B$ w $D$.
+Z twierdzenia 4 $D - A \sim D - B$.
+Dopełnieniem $D - A$ w prostokącie $C + D$ o wymiarach $m \times (n+p)$ jest $A + C$, a dopełnieniem $D - B$ jest $B + C$, więc z twierdzenia 4 $A + C \sim B + C$.
+
+Trzecie twierdzenie jest nieco inne i niemal oczywiste (wynika ze [[#Rozkład względem pola|wzoru (7)]])^[ [[riordan1978|Riordan (1978)]], s. 182 ].
+
+**Twierdzenie 5.** Dwie szachownice są równoważne, jeśli przy rozkładzie względem pojedynczego pola mają równoważne szachownice włączenia i równoważne szachownice wyłączenia.
+
+Równoważność (d) da się udowodnić twierdzeniem 5, ale nie twierdzeniem 4.
+Rozkłady względem pojedynczego pola to
+$$
+\begin{bmatrix} & \times & \times \\ \times & & \times \\ \times & \times & \end{bmatrix} = \begin{bmatrix} & & \times \\ \times & & \times \\ \times & \times & \end{bmatrix} + x \begin{bmatrix} \times & \times \\ \times & \end{bmatrix},
+\qquad
+\begin{bmatrix} \times & & \\ \times & & \\ \times & \times & \\ & \times & \times \end{bmatrix} = \begin{bmatrix} \times & & \\ \times & \times & \\ & \times & \times \end{bmatrix} + x \begin{bmatrix} \times & \\ \times & \times \end{bmatrix};
+$$
+w obu szachownice wyłączenia mają wieżomian $1 + 5x + 6x^2 + x^3$, a szachownice włączenia $1 + 3x + x^2$.
+
+Kłopot z twierdzeniem 5 polega na znalezieniu odpowiednich pól.
+Pomaga w tym następująca definicja: dwa pola danej szachownicy są **równoważne ze względu na rozkład**, jeśli równoważne są ich szachownice włączenia albo ich szachownice wyłączenia.
+Ze wzoru (7), w którym rozkłada się wieżomian jednej i tej samej szachownicy, równoważność szachownic włączenia pociąga równoważność szachownic wyłączenia i na odwrót.
+
+### Szachownice spójne o niewielu polach
+
+Tablica 1 u Riordana zawiera wszystkie różne wieżomiany spójnych szachownic o co najwyżej sześciu polach, wraz z szachownicami^[ [[riordan1978|Riordan (1978)]], tablica 1, s. 193–194 ]:
+
+| Liczba pól | Wieżomiany |
+|---|---|
+| 1 | $1 + x$ |
+| 2 | $1 + 2x$ |
+| 3 | $1 + 3x$, $1 + 3x + x^2$ |
+| 4 | $1 + 4x$, $1 + 4x + 2x^2$, $1 + 4x + 3x^2$ |
+| 5 | $1 + 5x$, $1 + 5x + 3x^2$, $1 + 5x + 4x^2$, $1 + 5x + 5x^2$, $1 + 5x + 5x^2 + x^3$, $1 + 5x + 6x^2 + x^3$ |
+| 6 | $1 + 6x$, $1 + 6x + 4x^2$, $1 + 6x + 6x^2$, $1 + 6x + 7x^2$, $1 + 6x + 8x^2$, $1 + 6x + 7x^2 + x^3$, $1 + 6x + 7x^2 + 2x^3$, $1 + 6x + 8x^2 + 2x^3$, $1 + 6x + 9x^2 + 2x^3$, $1 + 6x + 9x^2 + 3x^3$, $1 + 6x + 9x^2 + 4x^3$, $1 + 6x + 10x^2 + 4x^3$ |
+
+Dla siedmiu pól różnych wieżomianów jest już $24$.
+
+Dla każdego $n$ jedynym dwumianem jest $1 + nx$^[ [[riordan1978|Riordan (1978)]], s. 182–183 ].
+„Największy” wieżomian $L_n(x)$, czyli ten o największej sumie współczynników, wyznaczają warunki $L_0(x) = 1$, $L_1(x) = 1 + x$ i rekurencja
+$$
+L_n(x) = L_{n-1}(x) + x L_{n-2}(x). \tag{26}
+$$
+Szachownicą o wieżomianie $L_n(x)$ są schodki
+```
+× ×
+  × ×
+    × ×
+      ⋱
+```
+(z $n$ polami), czyli, jak się okaże, szachownica zredukowanego [[permutacje-z-ograniczeniami#Problem ménage|problemu ménage]] przy prostym, a nie okrągłym stole.
+
+Riordan uzasadnia to indukcją z rozkładu względem pola.
+$L_1(x) = 1 + x$ jest największym (i jedynym) wieżomianem jednego pola.
+Rozkład względem pola daje dla dowolnej spójnej szachownicy o $n$ polach wieżomian postaci
+$$
+R_n(x) = P_{n-1}(x) + x Q_{n-k}(x), \qquad k > 1,
+$$
+gdzie wskaźnik oznacza liczbę pól: w szachownicy spójnej włączenie pola wyklucza co najmniej jedno inne pole.
+Jeśli więc $L_j(x)$ jest największy dla każdego $j < n$, to największy dla $n$ jest $L_n(x)$ (gdy $P_{n-1} = L_{n-1}$ i $Q_{n-k} = L_{n-2}$).
+To jednak tylko szkic, bo szachownice $P$ i $Q$ nie muszą być spójne, a wśród niespójnych $L_j$ nie jest największy: dwa pola w różnych wierszach i kolumnach mają wieżomian $(1+x)^2 = 1 + 2x + x^2$, a $L_2(x) = 1 + 2x$.
+
+Z (26) i warunków początkowych wynika
+$$
+L_n(x) = 1 + nx + {n-1 \choose 2} x^2 + \ldots + {n-k+1 \choose k} x^k + \ldots + {n-m+1 \choose m} x^m, \tag{27}
+$$
+gdzie $m = \lfloor (n+1)/2 \rfloor$.
+Suma współczynników $L_n(1)$ spełnia rekurencję Fibonacciego z $L_0(1) = 1$ i $L_1(1) = 2$, więc jest [[liczby-fibonacciego|liczbą Fibonacciego]] $F_{n+2}$.
+
+%% Sprawdzone numerycznie: wieżomiany wszystkich narysowanych szachownic (także oczywistych równoważności) i rozkłady na czynniki; to, że żadna szachownica o 4 polach nie ma wieżomianu 1 + 4x + x² (przegląd wszystkich 4-elementowych podzbiorów kwadratu 4 × 4); wzór na R_k z dowodu twierdzenia 3 na 60 losowych szachownicach; (a) jako A + C; twierdzenie 4 dla par (a)–(d) w kilku prostokątach i dla wszystkich szachownic 3 × 3 w prostokącie 3 × 4; rozkłady z przykładu do twierdzenia 5; tablica 1: przegląd wszystkich spójnych szachownic o n ≤ 7 polach daje dla n = 1, …, 6 dokładnie wieżomiany z tablicy (1, 1, 2, 3, 6, 12 wieżomianów), a dla n = 7 wieżomianów jest 24; dla n ≤ 7 jedynym dwumianem jest 1 + nx, jedynym wieżomianem o największej sumie współczynników jest L_n(x), schodki z n polami mają wieżomian L_n(x), a L_n(x) spełnia (27). %%
+%% Błąd w książce: na s. 182, w dowodzie, że twierdzenie 4 obejmuje twierdzenie 3, stoi „the complement of D − B on the same rectangle is A + B and, by Theorem 4 again, A + B ∼ A + C”; powinno być B + C w obu miejscach. Do sprawdzenia w egzemplarzu, bo odczytane ze skanu. Szkic dowodu, że L_n(x) jest największy, ma lukę opisaną w tekście; samo twierdzenie zgadza się dla n ≤ 7 (w języku grafów: liczba wszystkich skojarzeń, czyli indeks Hosoyi, spójnego grafu dwudzielnego o n krawędziach). %%
+%% Dopisane (nie ma ich u Riordana): rozkłady (b) i (c) na czynniki, uzasadnienie, że 1 + 4x + x² nie jest wieżomianem, rozkład (a) jako A + C, wieżomiany szachownic włączenia i wyłączenia w przykładzie do twierdzenia 5, liczba 24 wieżomianów dla siedmiu pól, uwaga o luce w dowodzie dla L_n(x) i związek L_n(1) = F_(n+2) z liczbami Fibonacciego. Plansze w (a)–(d) przerysowane ze skanu; dokładne położenie niektórych pól (np. dolnych pól w środkowej szachownicy z (b)) może się różnić od oryginału, ale wieżomiany się zgadzają. Twierdzenie 3 Riordan zawdzięcza Irvingowi Kaplansky'emu (prywatna korespondencja), nie żadnej z jego prac z bibliografii rozdziału. Terminologia: equivalent – równoważne; equivalent for expansion – równoważne ze względu na rozkład; inclusion/exclusion board – szachownica włączenia/wyłączenia. %%
