@@ -31,7 +31,7 @@ Rozwiązanie (od Chena i Koha^[ [[chenkoh1992|Chen, Koh, Principles and techniqu
 W pierwszej wersji każde małżeństwo traktuje się jak jeden blok; $n$ bloków można ustawić przy okrągłym stole na $(n-1)!$ sposobów, a w każdym bloku małżonkowie mogą zamienić się miejscami, więc odpowiedź to $(n-1)! \cdot 2^n$ (dla $n \ge 2$).
 W drugiej wersji mężczyzn można posadzić na $(n-1)!$ sposobów, a potem kobiety w $n$ wolnych miejscach między nimi na $n!$ sposobów, czyli jest $(n-1)! \cdot n!$ rozsadzeń.
 
-Chen i Koh przy okazji wprowadzają permutacje cykliczne i zauważają, że problem można znacznie utrudnić (patrz problem ménage w notatce o [[nieporzadki|nieporządkach]]).
+Chen i Koh przy okazji wprowadzają permutacje cykliczne i zauważają, że problem można znacznie utrudnić (patrz [[permutacje-z-ograniczeniami#Problem ménage|problem ménage]]).
 
 %% Etykieta w LaTeXu: edfmkgvdlfmvgdkfmv. W LaTeXu odpowiedzi stały w odwrotnej kolejności: „(n-1)!·n! oraz (n-1)!·2^n” przy pytaniach „żona obok męża” i „naprzemiennie”, a poprawnie jest odwrotnie (sprawdzone zliczaniem dla n = 2, 3, 4: żona obok męża 4, 16, 96; naprzemiennie 2, 12, 144). Wzór (n-1)!·2^n nie jest prawdziwy dla n = 1 (jest 1 rozsadzenie, a wzór daje 2), dlatego „dla n ≥ 2”. Założenie, że obroty stołu nie dają nowych rozsadzeń (odbicia są różne), dopisane do treści zadania; uzasadnienia rozwiązań dopisane. TODO z LaTeXa: dodać francuskie (ménage) i wpis do indeksu. %%
 
@@ -109,3 +109,4 @@ Dla $n = 100$ prawdopodobieństwo sukcesu wynosi $p_{100}/100! \approx 0{,}3118$
 - [[nieporzadki|Nieporządki]]: permutacje bez punktów stałych
 - [[inwolucje|Inwolucje]]: permutacje równe swoim odwrotnościom
 - [[permutacje-rosnaco-malejace|Permutacje rosnąco-malejące]]
+- [[permutacje-z-ograniczeniami|Permutacje z ograniczeniami pozycji]]: niektóre elementy nie mogą stać na niektórych pozycjach

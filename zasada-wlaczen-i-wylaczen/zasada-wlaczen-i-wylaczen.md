@@ -16,7 +16,7 @@ Zob. też Charalambides^[ [[charalambides2002|Charalambides, Enumerative combina
 ## W przygotowaniu
 
 - Nierówności Bonferroniego: Charalambides^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 152 ].
-- Problem ménage: Charalambides^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 140 ].
+- Problem ménage: Charalambides^[ [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 140 ]; sformułowanie: [[permutacje-z-ograniczeniami#Problem ménage|permutacje z ograniczeniami pozycji]].
 
 Zastosowanie zasady do permutacji bez punktów stałych opisuje notatka o [[nieporzadki|nieporządkach]].
 
