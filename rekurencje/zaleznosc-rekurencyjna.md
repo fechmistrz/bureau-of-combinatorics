@@ -2,7 +2,15 @@
 
 **Równanie rekurencyjne**, czyli **zależność rekurencyjna**, określa wyrazy ciągu przez wcześniejsze wyrazy tego samego ciągu.
 
-W przygotowaniu.
+Jeśli każdy wyraz zależy tylko od $k$ poprzednich, a $k$ nie zależy od $n$, to $k$ nazywa się **rzędem** równania; do wyznaczenia całego ciągu wystarcza wtedy znajomość $k$ początkowych wyrazów.
+
+- [[liczby-fibonacciego|Liczby Fibonacciego]], $F_n = F_{n-1} + F_{n-2}$, spełniają równanie liniowe rzędu $2$ o stałych współczynnikach.
+- Silnia, $n! = n \cdot (n-1)!$, spełnia równanie liniowe rzędu $1$, ale jego współczynnik zależy od $n$.
+- [[liczby-catalana|Liczby Catalana]], $c_{n+1} = \sum_{k=0}^n c_k c_{n-k}$, spełniają równanie nieliniowe, w którym występują wszystkie poprzednie wyrazy, więc nie ma ono rzędu.
+
+%% W starych notatkach silnia stała obok liczb Catalana jako przykład rekurencji nieliniowej; poprawione. %%
+
+## W przygotowaniu
 
 - Chen i Koh, od s. 234: [[chenkoh1992|Chen, Koh, Principles and techniques in combinatorics]].
 - Rozwiązywanie rekurencji za pomocą funkcji tworzących: [[rozwiazywanie-rekurencji-funkcjami-tworzacymi|osobna notatka]]; Chen i Koh, s. 255–258.

@@ -3,7 +3,8 @@
 **Współczynnik dwumianowy** ${n \choose k}$, znany też jako **symbol Newtona**, wyraża liczbę sposobów, na które można wybrać $k$ elementów ze zbioru liczącego $n$ elementów.
 
 Współczesną notację wprowadził Andreas von Ettingshausen w 1826 roku, chociaż same liczby były znane kilkaset lat wcześniej.
-Hinduski matematyk Bhaskaracharya pisał o nich około 1150 roku w *Lilavati*.
+Hinduski matematyk Mahawira podał wzory na liczbę permutacji i kombinacji już około 850 roku, a Bhaskaracharya pisał o nich około 1150 roku w *Lilavati*.
+Symetrię współczynników zauważył około 1140 roku rabin Abraham ibn Ezra, a zwarty wzór podał w 1321 roku Lewi ben Gerson, znany też jako Gersonides^[ [Combinatorics](https://en.wikipedia.org/wiki/Combinatorics#History) w angielskiej Wikipedii. ].
 Wśród współczesnych opracowań warto wymienić Chena i Koha^[ [[chenkoh1992|Chen, Koh, Principles and techniques in combinatorics]], s. 69–117 ].
 
 %% Z LaTeXa (\index): symbol!Newtona (zobacz współczynnik dwumianowy), współczynnik dwumianowy (zakres całej sekcji), reguła dodawania. %%
