@@ -50,6 +50,8 @@ Skończony ciąg nawiasów otwierających `(` oraz zamykających `)` połączony
 To tylko niektóre interpretacje; wiele więcej (łącznie sześćdziesiąt sześć) można znaleźć u Stanleya^[ [[stanley1999|Stanley (1999)]], ćwiczenie 6.19 ].
 Patrz też Chen i Koh^[ [[chenkoh1992|Chen, Koh, Principles and techniques in combinatorics]], s. 93 ].
 
+Podziały wielokąta na dowolne części, nie tylko trójkąty, zliczają [[liczby-schrodera-hipparcha|liczby Schrödera–Hipparcha]].
+
 %% Charalambides, strona 196. Zadanie o ścieżkach było kontynuacją zadania chenkoh_205670489; ciąg dalszy: Aigner s. 300–305 (jest tam ścieżka Motzkina). Drzewa, ścieżki i triangulacje sprawdzone zliczaniem; także wzorce długości 3 (n ≤ 7), podziały nieprzecinające się (n ≤ 8), podziały na pary (n ≤ 6) i schodki (n ≤ 6). %%
 %% TODO: sprawdzić Charalambides, Enumerative combinatorics, s. 100 (nawiasy). %%
 
@@ -92,8 +94,7 @@ w szczególności $l_{0,n} = c_n$.
 - Całkowa reprezentacja (Aigner, s. 289): $c_n = \dfrac{2^{2n+1}}{\pi} \displaystyle\int_{-1}^1 x^{2n} \sqrt{1 - x^2} \,\mathrm{d}x = \dfrac{1}{n+1}{2n \choose n}$.
 - Ułamek łańcuchowy $C(z) = \cfrac{1}{1 - \cfrac{z}{1-\ldots}}$, z którego można wywnioskować, że $C(z) = [1-z C(z)]^{-1}$, oraz uogólnienie do macierzy Catalana (Aigner, s. 290–297).
 - Diagramy cięciw (Aigner, od s. 337): $T_n(q) (1-q)^n = \sum_{i=0}^n (-1)^i \left[{2n \choose n-i} - {2n \choose n-i-1}\right] q^{{i+1 \choose 2}}$.
-- Liczby [Schrödera](https://en.wikipedia.org/wiki/Schröder_number), [Schrödera–Hipparchusa](https://en.wikipedia.org/wiki/Schröder–Hipparchus_number) (por. [liczby Delannoya](https://en.wikipedia.org/wiki/Delannoy_number)), [Motzkina](https://en.wikipedia.org/wiki/Motzkin_number), Narayany, [Wedderburna–Etheringtona](https://en.wikipedia.org/wiki/Wedderburn–Etherington_number). 
-- Historia liczb Schrödera–Hipparchusa: Plutarch opisuje spór Chryzypa z Hipparchem o liczbę zdań złożonych, które można zbudować z dziesięciu zdań prostych; Chryzyp twierdził, że jest ich ponad milion, a Hipparch podał liczby $103\,049$ i $310\,952$. Pierwsza z nich jest dziesiątą małą liczbą Schrödera, stąd nazwa tych liczb; zauważono to dopiero w 1994 roku. Wartości zależą od odczytu rękopisu (niektóre wydania mają $101\,049$ zamiast $103\,049$).
+- Liczby [Motzkina](https://en.wikipedia.org/wiki/Motzkin_number) i [Wedderburna–Etheringtona](https://en.wikipedia.org/wiki/Wedderburn–Etherington_number).
 - Macierz Hankela $n \times n$ o wyrazach $c_{i+j-2}$ ma wyznacznik 1.
 
-%% Linki: https://en.wikipedia.org/wiki/Catalan_number#Applications_in_combinatorics, https://en.wikipedia.org/wiki/History_of_combinatorics (część o najwcześniejszych zapisach: kłótnia Chryzypa z Hipparchem). W LaTeXu przy diagramach cięciw było jeszcze niedokończone „t_{n,k} = strona 343 Aigner”. Wzór Touchard–Riordana sprawdzony dla n ≤ 5, wyznacznik Hankela dla n ≤ 7, całka dla n ≤ 5. Źródło do sporu Chryzypa z Hipparchem: Stanley, Hipparchus, Plutarch, Schröder, and Hough, „American Mathematical Monthly” 104 (1997), s. 344–350. %%
+%% Linki: https://en.wikipedia.org/wiki/Catalan_number#Applications_in_combinatorics, https://en.wikipedia.org/wiki/History_of_combinatorics (część o najwcześniejszych zapisach: kłótnia Chryzypa z Hipparchem). W LaTeXu przy diagramach cięciw było jeszcze niedokończone „t_{n,k} = strona 343 Aigner”. Wzór Touchard–Riordana sprawdzony dla n ≤ 5, wyznacznik Hankela dla n ≤ 7, całka dla n ≤ 5. Spór Chryzypa z Hipparchem jest opisany w liczby-schrodera-hipparcha.md. %%

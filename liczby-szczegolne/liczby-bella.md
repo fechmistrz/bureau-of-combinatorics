@@ -97,6 +97,10 @@ R(x) &= \sum_{n=0}^\infty \frac{r_n}{n!}x^n = \cosh(\exp x - 1).
 \end{aligned}
 $$
 
+## W przygotowaniu
+
+- [Uporządkowane liczby Bella](https://en.wikipedia.org/wiki/Ordered_Bell_number), które zliczają podziały zbioru na bloki ustawione w ciąg.
+
 %% TODO: Charalambides, strona 198. %%
 %% TODO (osoby): brakuje notatek w osoby/ dla eric-bell i gabriel-dobinski. %%
 
