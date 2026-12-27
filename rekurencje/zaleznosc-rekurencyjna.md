@@ -12,7 +12,9 @@ Jeśli każdy wyraz zależy tylko od $k$ poprzednich, a $k$ nie zależy od $n$, 
 
 ## W przygotowaniu
 
+- Charalambides poświęca relacjom rekurencyjnym cały rozdział: [[charalambides2002|Charalambides, Enumerative combinatorics]], s. 233–275.
 - Chen i Koh, od s. 234: [[chenkoh1992|Chen, Koh, Principles and techniques in combinatorics]].
+- Metoda repertuaru (ang. *repertoire method*), opisana u Grahama, Knutha i Patashnika: [[grahamknuthpatashnik2011|Graham, Knuth, Patashnik, Matematyka konkretna]].
 - Rozwiązywanie rekurencji za pomocą funkcji tworzących: [[rozwiazywanie-rekurencji-funkcjami-tworzacymi|osobna notatka]]; Chen i Koh, s. 255–258.
 
 ## Zobacz też

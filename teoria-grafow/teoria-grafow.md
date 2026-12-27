@@ -14,6 +14,12 @@ Lovász przedstawia kilka sposobów na udowodnienie go w formie ćwiczeń.
 
 - Drzewa ukorzenione i lasy: [[wilf1994|Wilf (1994)]], s. 102, 103.
 - Wielomiany grafów, w tym wielomian Tutte'a: Aigner, od s. 393.
+- Wielomian chromatyczny.
+- Kod Prüfera, który daje jeden z dowodów wzoru Cayleya.
+- Twierdzenie Kirchhoffa o liczbie drzew rozpinających.
+- Gąsienice, czyli drzewa, z których po usunięciu liści zostaje ścieżka.
+
+%% Cztery ostatnie punkty były w LaTeXu tylko hasłami na okładce, bez treści i bez źródła. Na okładce stało „prawo Kirchhoffa”; zinterpretowane jako twierdzenie o drzewach rozpinających (matrix tree theorem), do potwierdzenia. %%
 
 %% Notatki z LaTeXa o wielomianach grafów (wcześniej były w pliku o partycjach, pod sekcją „Partycje płaszczyzny”; w LaTeXu stoją pod „Teorią grafów”):
 Aigner s. 393 i kolejne:
